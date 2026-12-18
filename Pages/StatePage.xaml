@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             xmlns:lang="clr-namespace:ExpenseApp.Resources.languag"
+             x:Class="ExpenseApp.Pages.StatePage"
+             Title="{x:Static lang:AppResource.statisticTitle}">
+    <Grid RowDefinitions="Auto,Auto,*" Padding="14" RowSpacing="10">
+        <HorizontalStackLayout Grid.Row="0" HorizontalOptions="Center" Spacing="8">
+            <Label Text="{x:Static lang:AppResource.lblStatisYearly}" FontSize="20" FontAttributes="Bold" VerticalOptions="Center" />
+            <Picker x:Name="pkrYear" FontSize="20" FontAttributes="Bold" SelectedIndexChanged="pkrYear_SelectedIndexChanged"/>
+        </HorizontalStackLayout>
+        <HorizontalStackLayout Grid.Row="1" HorizontalOptions="Center" Spacing="6">
+            <Label Text="{x:Static lang:AppResource.lblStatisTotal}" FontSize="16" VerticalOptions="Center" Opacity="0.8"/>
+            <Label x:Name="lblYear" Text="0.00" FontSize="18" FontAttributes="Bold" VerticalOptions="Center" />
+        </HorizontalStackLayout>
+        <CollectionView Grid.Row="2" x:Name="CollectionItemView" EmptyView="{x:Static lang:AppResource.EmptyCollection}">
+            <CollectionView.ItemsLayout>
+                <LinearItemsLayout Orientation="Vertical" ItemSpacing="8"/>
+            </CollectionView.ItemsLayout>
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border StrokeShape="RoundRectangle 12" StrokeThickness="0.5" Stroke="{StaticResource Gray300}" Padding="10,6">
+                        <toolkit:Expander>
+                            <toolkit:Expander.Header>
+                                <Grid ColumnDefinitions="*,Auto" RowDefinitions="40" ColumnSpacing="10">
+                                    <Label Grid.Column="0" Text="{Binding MonthName}" FontSize="17" FontAttributes="Bold" VerticalOptions="Center"/>
+                                    <Label Grid.Column="1" Text="{Binding TotalAmount}" FontSize="16" FontAttributes="Bold" VerticalOptions="Center"/>
+                                </Grid>
+                            </toolkit:Expander.Header>
+
+                            <toolkit:Expander.Content>
+                                <Border Margin="0,6,0,0" Padding="10" StrokeShape="RoundRectangle 10" StrokeThickness="0"
+                                        BackgroundColor="{AppThemeBinding Light={StaticResource Gray100}, Dark={StaticResource Gray600}}">
+                                    <VerticalStackLayout Spacing="8">
+                                        <Label Text="{x:Static lang:AppResource.lblExpMonth}" HorizontalOptions="Center" FontSize="14" FontAttributes="Bold"/>
+                                        <CollectionView ItemsSource="{Binding Details}" EmptyView="{x:Static lang:AppResource.lblNoItems}">
+                                            <CollectionView.ItemsLayout>
+                                                <LinearItemsLayout Orientation="Vertical" ItemSpacing="4"/>
+                                            </CollectionView.ItemsLayout>
+                                            <CollectionView.ItemTemplate>
+                                                <DataTemplate>
+                                                    <Grid ColumnDefinitions="*,Auto" Padding="4,2" ColumnSpacing="8">
+                                                        <Label Grid.Column="0" Text="{Binding Title}" FontSize="14" LineBreakMode="TailTruncation" VerticalOptions="Center"/>
+                                                        <Label Grid.Column="1" Text="{Binding Amount}" FontSize="14" FontAttributes="Bold" VerticalOptions="Center"/>
+                                                    </Grid>
+                                                </DataTemplate>
+                                            </CollectionView.ItemTemplate>
+                                        </CollectionView>
+                                        <Button Text="{x:Static lang:AppResource.btnDetails}" Clicked="Button_Clicked" BackgroundColor="Orange" TextColor="White"
+                                                HorizontalOptions="Center" Padding="18,0" Margin="0,4" MinimumHeightRequest="36" HeightRequest="36" CornerRadius="18" FontSize="14"/>
+                                    </VerticalStackLayout>
+                                </Border>
+                            </toolkit:Expander.Content>
+                        </toolkit:Expander>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>

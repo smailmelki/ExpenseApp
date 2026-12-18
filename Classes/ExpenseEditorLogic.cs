@@ -1,0 +1,27 @@
+using ExpenseApp.Models;
+
+namespace ExpenseApp.Classes;
+
+/// <summary>
+/// منطق إنشاء وتعديل المصروف مع الحفاظ على التاريخ الأصلي عند التعديل.
+/// </summary>
+public static class ExpenseEditorLogic
+{
+    public static void ApplyExpenseChanges(
+        DetailItem target,
+        int parentId,
+        decimal amount,
+        string? note,
+        bool isEditMode,
+        DateTime? nowOverride = null)
+    {
+        target.ParentID = parentId;
+        if (!isEditMode && target.ID == 0)
+        {
+            target.Date = nowOverride ?? DateTime.Now;
+        }
+        target.Amount = amount;
+        // لا نحفظ نصاً افتراضياً مترجماً داخل القاعدة؛ الملاحظة الفارغة تُحفظ null ويُعرض النص البديل وقت العرض فقط.
+        target.Note = !string.IsNullOrWhiteSpace(note) ? note.Trim() : null;
+    }
+}
