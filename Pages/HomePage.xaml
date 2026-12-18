@@ -1,8 +1,9 @@
-<?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:lang="clr-namespace:ExpenseApp.Resources.languag"
+             xmlns:local="clr-namespace:ExpenseApp.Pages"
              x:Class="ExpenseApp.Pages.HomePage"
+             x:DataType="local:HomePage"
              Title="{x:Static lang:AppResource.homeTitle}">
     <AbsoluteLayout>
         <Grid AbsoluteLayout.LayoutBounds="0, 0, 1, 1"
@@ -43,7 +44,7 @@
                     <LinearItemsLayout Orientation="Vertical" ItemSpacing="6"/>
                 </CollectionView.ItemsLayout>
                 <CollectionView.ItemTemplate>
-                    <DataTemplate>
+                    <DataTemplate x:DataType="local:ExpensView">
                         <Border Padding="12,10" StrokeShape="RoundRectangle 12" StrokeThickness="0.5"
                                 Stroke="{AppThemeBinding Light={StaticResource Gray200}, Dark={StaticResource Gray600}}"
                                 BackgroundColor="{AppThemeBinding Light={StaticResource White}, Dark={StaticResource Gray900}}">

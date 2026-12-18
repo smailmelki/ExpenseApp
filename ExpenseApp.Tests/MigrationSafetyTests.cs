@@ -1,4 +1,4 @@
-using ExpenseApp.Models;
+﻿using ExpenseApp.Models;
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 using Xunit;
@@ -94,8 +94,9 @@ public class MigrationSafetyTests : IDisposable
         Assert.Equal(1, Scalar(dbPath, "SELECT COUNT(1) FROM \"__EFMigrationsHistory\";"));
     }
 
+   
     [Fact]
-    public void Initialize_ClearsAbandonedMigrationLock_InsteadOfHanging()
+    public async Task Initialize_ClearsAbandonedMigrationLock_InsteadOfHanging()
     {
         string dbPath = Path.Combine(_tempDir, "abandoned_lock.db");
         DatabaseInitializer.Initialize(dbPath);
@@ -113,9 +114,9 @@ public class MigrationSafetyTests : IDisposable
 
         var run = Task.Run(() => DatabaseInitializer.Initialize(dbPath));
 
-        Assert.True(run.Wait(TimeSpan.FromSeconds(30)), "Initialize علق على قفل الترحيل المتروك.");
-        Assert.Null(run.Exception);
+        await run.WaitAsync(TimeSpan.FromSeconds(30));
     }
+
 
     [Fact]
     public void Initialize_RestoresGoodBackup_WhenPreviousMigrationWasInterrupted()

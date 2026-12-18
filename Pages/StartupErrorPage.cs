@@ -60,8 +60,12 @@ public sealed class StartupErrorPage : ContentPage
             await Task.Run(() => DatabaseInitializer.Initialize());
             StartupState.DatabaseError = null;
 
-            if (Application.Current != null)
-                Application.Current.MainPage = new AppShell();
+            var window = this.Window;
+
+            if (window != null)
+            {
+                window.Page = new AppShell();
+            }
         }
         catch (Exception ex)
         {
