@@ -1,5 +1,7 @@
 # مصروفي (ExpenseApp)
 
+[English](README.md) | [العربية](README.ar.md)
+
 A personal expense-tracking application built with **.NET MAUI** and **.NET 10**. The app helps users record and review expenses, organize transactions by category, and understand spending through summaries and charts.
 
 ## Overview
