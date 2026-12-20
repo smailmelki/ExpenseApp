@@ -18,8 +18,11 @@
              Margin="5"/>
 
         <Border Grid.Row="1" Padding="5" HeightRequest="200">
+            <!-- منع Android PlatformGraphicsView من عكس لوحة الرسم أفقياً (Scale -1, 1) عند وراثة RightToLeft؛
+                 يتكفل ChartBareClass بترتيب الأعمدة حسب اتجاه اللغة بينما تُرسم النصوص العربية والإنجليزية بشكل سليم. -->
             <GraphicsView x:Name="graphicsView"
               x:DataType="local:ItemDetailsPageBinding"
+              FlowDirection="LeftToRight"
               Margin="20,0"
               HeightRequest="180"
               Drawable="{Binding GridDrawable}">

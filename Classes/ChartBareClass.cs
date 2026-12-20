@@ -5,9 +5,12 @@ namespace ExpenseApp.Classes
     public class ChartBareClass : IDrawable
     {
         readonly List<catTree> data;
-        public ChartBareClass(List<catTree> Data)
+        readonly bool _isRightToLeft;
+
+        public ChartBareClass(List<catTree> Data, bool isRightToLeft = false)
         {
             this.data = Data;
+            _isRightToLeft = isRightToLeft;
         }
 
         public void Draw(ICanvas canvas, RectF dirtyRect)
@@ -19,12 +22,7 @@ namespace ExpenseApp.Classes
             float height = dirtyRect.Height;
             float baseY = height - 30;
 
-            float p = width / data.Count;
-            if (p > 50)
-                p = 50;
-            float margin = (width - p * data.Count) / 2;
-
-            float x = p / 2;
+            float p = ChartLayoutHelper.CalculateSlotWidth(width, data.Count);
             decimal max = data.Max(d => d.Cost);
             if (max <= 0m || height <= 50)
                 return;
@@ -34,15 +32,24 @@ namespace ExpenseApp.Classes
                 return;
 
             canvas.StrokeSize = Math.Max(1f, p - 20);
-            foreach (var item in data)
+            for (int i = 0; i < data.Count; i++)
             {
+                var item = data[i];
+                float centerX = ChartLayoutHelper.CalculateBarCenterX(width, data.Count, i, _isRightToLeft);
+
                 canvas.StrokeColor = Color.FromArgb(string.IsNullOrWhiteSpace(item.color) ? "#808080" : item.color);
                 canvas.StrokeLineCap = LineCap.Round;
-                canvas.DrawLine(margin + x, baseY - (float)item.Cost / d, margin + x, baseY);
+                canvas.DrawLine(centerX, baseY - (float)item.Cost / d, centerX, baseY);
 
                 canvas.FontColor = Application.Current?.UserAppTheme == AppTheme.Dark ? Colors.White : Colors.Black;
-                canvas.DrawString(item.Title ?? string.Empty, margin + x - p / 2, baseY + 20, p, 10, HorizontalAlignment.Center, VerticalAlignment.Center);
-                x += p;
+                canvas.DrawString(
+                    ChartLayoutHelper.PrepareLabel(item.Title),
+                    centerX - p / 2f,
+                    baseY + 20,
+                    p,
+                    10,
+                    HorizontalAlignment.Center,
+                    VerticalAlignment.Center);
             }
         }
     }

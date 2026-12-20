@@ -14,7 +14,8 @@ public partial class ItemDetailsPage : ContentPage
     public ItemDetailsPage(MonthlySummary data)
     {
         InitializeComponent();
-        if (CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft)
+        bool isRightToLeft = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft;
+        if (isRightToLeft)
         {
             CollectionDetails.FlowDirection = FlowDirection.RightToLeft;
             gridDetails.FlowDirection = FlowDirection.RightToLeft;
@@ -26,7 +27,7 @@ public partial class ItemDetailsPage : ContentPage
         }
 
         if (data.Details?.Any() == true)
-            _drawable = new ChartBareClass(data.Details);
+            _drawable = new ChartBareClass(data.Details, isRightToLeft);
 
         BindingContext = new ItemDetailsPageBinding
             {
