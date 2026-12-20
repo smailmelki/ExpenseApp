@@ -3,6 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:lang="clr-namespace:ExpenseApp.Resources.languag"
              xmlns:myTools="clr-namespace:ExpenseApp.ParsonalTools"
+             xmlns:classes="clr-namespace:ExpenseApp.Classes"
              x:Class="ExpenseApp.Pages.SettingPage"           
              Title="{x:Static lang:AppResource.SettingTitle}">
     <ScrollView>
@@ -63,7 +64,7 @@
                              FontSize="Body"
                             SelectedIndexChanged="OnCurrencySelected">
                         <Picker.ItemDisplayBinding>
-                            <Binding Path="Name" />
+                            <Binding Path="Name" x:DataType="classes:Currency" />
                         </Picker.ItemDisplayBinding>
                     </Picker>
                     <Label Grid.Column="2" Grid.Row="2"

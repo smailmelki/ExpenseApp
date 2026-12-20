@@ -3,6 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
              xmlns:lang="clr-namespace:ExpenseApp.Resources.languag"
+             xmlns:local="clr-namespace:ExpenseApp.Pages"
              x:Class="ExpenseApp.Pages.StatePage"
              Title="{x:Static lang:AppResource.statisticTitle}">
     <Grid RowDefinitions="Auto,Auto,*" Padding="14" RowSpacing="10">
@@ -19,7 +20,7 @@
                 <LinearItemsLayout Orientation="Vertical" ItemSpacing="8"/>
             </CollectionView.ItemsLayout>
             <CollectionView.ItemTemplate>
-                <DataTemplate>
+                <DataTemplate x:DataType="local:MonthlySummary">
                     <Border StrokeShape="RoundRectangle 12" StrokeThickness="0.5" Stroke="{StaticResource Gray300}" Padding="10,6">
                         <toolkit:Expander>
                             <toolkit:Expander.Header>
@@ -39,7 +40,7 @@
                                                 <LinearItemsLayout Orientation="Vertical" ItemSpacing="4"/>
                                             </CollectionView.ItemsLayout>
                                             <CollectionView.ItemTemplate>
-                                                <DataTemplate>
+                                                <DataTemplate x:DataType="local:catTree">
                                                     <Grid ColumnDefinitions="*,Auto" Padding="4,2" ColumnSpacing="8">
                                                         <Label Grid.Column="0" Text="{Binding Title}" FontSize="14" LineBreakMode="TailTruncation" VerticalOptions="Center"/>
                                                         <Label Grid.Column="1" Text="{Binding Amount}" FontSize="14" FontAttributes="Bold" VerticalOptions="Center"/>

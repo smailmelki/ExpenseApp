@@ -3,6 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:lang="clr-namespace:ExpenseApp.Resources.languag"
              xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             xmlns:local="clr-namespace:ExpenseApp.ItemsView"
              x:Class="ExpenseApp.ItemsView.ItemDetailsPage"
              Shell.TabBarIsVisible="False"
              Title="{x:Static lang:AppResource.lblDetails}">
@@ -18,9 +19,10 @@
 
         <Border Grid.Row="1" Padding="5" HeightRequest="200">
             <GraphicsView x:Name="graphicsView"
-                          Margin="20,0"
-                          HeightRequest="180"
-                          Drawable="{Binding GridDrawable}">
+              x:DataType="local:ItemDetailsPageBinding"
+              Margin="20,0"
+              HeightRequest="180"
+              Drawable="{Binding GridDrawable}">
             </GraphicsView>
         </Border>
 
@@ -38,13 +40,13 @@
             </CollectionView.ItemsLayout>
 
             <CollectionView.ItemTemplate>
-                <DataTemplate>
+                <DataTemplate x:DataType="local:ShowDate">
                     <toolkit:Expander>
                         <toolkit:Expander.Header>
                             <ContentView Margin="1" Padding="4">
                                 <Grid ColumnDefinitions="*,Auto" RowDefinitions="1,34" ColumnSpacing="8">
                                     <BoxView Grid.Column="0" Grid.Row="0" Grid.ColumnSpan="2" Color="{StaticResource Gray300}"/>
-                                    <Label Grid.Column="0" Grid.Row="1" Text="{Binding date, StringFormat='{0:dd MMMM}'}" FontSize="15" FontAttributes="Bold" VerticalOptions="Center"/>
+                                    <Label Grid.Column="0" Grid.Row="1" Text="{Binding date}" FontSize="15" FontAttributes="Bold" VerticalOptions="Center"/>
                                     <Label Grid.Column="1" Grid.Row="1" Text="{Binding Total}" FontSize="15" FontAttributes="Bold" VerticalOptions="Center"/>
                                 </Grid>
                             </ContentView>
@@ -65,7 +67,7 @@
                                         </Grid>
                                     </CollectionView.Header>
                                     <CollectionView.ItemTemplate>
-                                        <DataTemplate>
+                                        <DataTemplate x:DataType="local:dateDetails">
                                             <Grid ColumnDefinitions="2.5*,2*,2*,1.5*" RowDefinitions="Auto" Padding="4,2" ColumnSpacing="6">
                                                 <Label Grid.Column="0" Text="{Binding Note}" FontSize="13" LineBreakMode="TailTruncation"/>
                                                 <Label Grid.Column="1" Text="{Binding Title}" FontSize="13" LineBreakMode="TailTruncation"/>
