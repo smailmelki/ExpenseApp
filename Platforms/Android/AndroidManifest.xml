@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.melkicompany.masrofi" android:versionCode="6" android:versionName="1.3.2">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.melkicompany.masrofi">
 	<!-- تعطيل النسخ الاحتياطي التلقائي للنظام لحماية خصوصية البيانات المالية ومنع نسخ ملفات SQLite/WAL غير متسقة خارج آلية النسخ اليدوي الآمنة -->
 	<application android:allowBackup="false" android:icon="@mipmap/app_icon" android:supportsRtl="true" android:label="مصروفي"></application>
 	<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
