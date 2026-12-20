@@ -118,7 +118,7 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="Balance" xml:space="preserve">
-    <value>رصيد المحفضة</value>
+    <value>رصيد المحفظة</value>
   </data>
   <data name="btnBackup" xml:space="preserve">
     <value>نسخ احتياطي للبيانات</value>
@@ -133,7 +133,7 @@
     <value>داكن</value>
   </data>
   <data name="Edit" xml:space="preserve">
-    <value>تعديل عناصر المصروفات</value>
+    <value>تعديل تصنيفات المصروفات</value>
   </data>
   <data name="3Hours" xml:space="preserve">
     <value>3 ساعات</value>
@@ -145,13 +145,13 @@
     <value>نسخ احتياطي واستعادة بياناتك</value>
   </data>
   <data name="lblBalance" xml:space="preserve">
-    <value>رصيد المحفظة : الراتب او الرصيد المخصص للإنفاق الشهري</value>
+    <value>رصيد المحفظة: الراتب أو الرصيد المخصص للإنفاق الشهري</value>
   </data>
   <data name="lblName" xml:space="preserve">
     <value>تعديل الاسم</value>
   </data>
   <data name="lblNoyify" xml:space="preserve">
-    <value>ارسال اشعار للتذكير بتسجيل المصروفات كل</value>
+    <value>إرسال إشعار للتذكير بتسجيل المصروفات كل</value>
   </data>
   <data name="Light" xml:space="preserve">
     <value>فاتح</value>
@@ -163,13 +163,13 @@
     <value>الاسم</value>
   </data>
   <data name="RecNotify" xml:space="preserve">
-    <value>تلقي الاشعارات</value>
+    <value>تلقي الإشعارات</value>
   </data>
   <data name="Save" xml:space="preserve">
     <value>حفظ</value>
   </data>
   <data name="SaveNotify" xml:space="preserve">
-    <value>حفظ اعدادات الاشعارات</value>
+    <value>حفظ إعدادات الإشعارات</value>
   </data>
   <data name="6Hours" xml:space="preserve">
     <value>6 ساعات</value>
@@ -178,10 +178,10 @@
     <value>12 ساعة</value>
   </data>
   <data name="lblHomeHello" xml:space="preserve">
-    <value>مرحبا</value>
+    <value>مرحباً</value>
   </data>
   <data name="lblHomeWelcome" xml:space="preserve">
-    <value>هيا, سجل مصروفاتك ولا تنس التسجيل اليومي!</value>
+    <value>هيا، سجّل مصروفاتك ولا تنسَ التسجيل اليومي!</value>
   </data>
   <data name="lblExpToday" xml:space="preserve">
     <value>مصروفات اليوم</value>
@@ -193,46 +193,46 @@
     <value>المصروفات الأخيرة</value>
   </data>
   <data name="EmptyCollection" xml:space="preserve">
-    <value>لم تنفق أي مال اليوم ؟ لا تنس أن تسجل مصروفاتك</value>
+    <value>لم تنفق أي مال اليوم؟ لا تنسَ أن تسجّل مصروفاتك</value>
   </data>
   <data name="homeTitle" xml:space="preserve">
     <value>الصفحة الرئيسية</value>
   </data>
   <data name="SettingTitle" xml:space="preserve">
-    <value>اعدادات التطبيق</value>
+    <value>إعدادات التطبيق</value>
   </data>
   <data name="lblStatisYearly" xml:space="preserve">
     <value>مصروفات سنة</value>
   </data>
   <data name="lblStatisTotal" xml:space="preserve">
-    <value>الاجمالي  :</value>
+    <value>الإجمالي:</value>
   </data>
   <data name="statisticTitle" xml:space="preserve">
-    <value>الاحصائيات</value>
+    <value>الإحصائيات</value>
   </data>
   <data name="btnDetails" xml:space="preserve">
-    <value> عرض التفاصيل </value>
+    <value>عرض التفاصيل</value>
   </data>
   <data name="lblShellStatestic" xml:space="preserve">
-    <value>الاحصائيات</value>
+    <value>الإحصائيات</value>
   </data>
   <data name="lblShellHome" xml:space="preserve">
     <value>الرئيسية</value>
   </data>
   <data name="lblShellSetting" xml:space="preserve">
-    <value>الاعدادات</value>
+    <value>الإعدادات</value>
   </data>
   <data name="lblAddItem" xml:space="preserve">
-    <value>اضافة عنصر جديد</value>
+    <value>إضافة عنصر جديد</value>
   </data>
   <data name="btnAdd" xml:space="preserve">
-    <value>اضافة</value>
+    <value>إضافة</value>
   </data>
   <data name="btnCancel" xml:space="preserve">
-    <value>الغاء</value>
+    <value>إلغاء</value>
   </data>
   <data name="btnEditicon" xml:space="preserve">
-    <value>تعديل الايقونة</value>
+    <value>تعديل الأيقونة</value>
   </data>
   <data name="btnEditColor" xml:space="preserve">
     <value>تعديل اللون</value>
@@ -250,7 +250,7 @@
     <value>يستخدم هذا الوصف لتسهيل البحث في مصروفاتك</value>
   </data>
   <data name="lblNoItems" xml:space="preserve">
-    <value>لا يوجد عناصر للمصروفات</value>
+    <value>لا توجد عناصر للمصروفات</value>
   </data>
   <data name="lblDetails" xml:space="preserve">
     <value>تفاصيل الشهر</value>
@@ -259,7 +259,7 @@
     <value>المصروف</value>
   </data>
   <data name="lblCatigory" xml:space="preserve">
-    <value>الصنف</value>
+    <value>التصنيف</value>
   </data>
   <data name="lblPrix" xml:space="preserve">
     <value>المبلغ</value>
@@ -286,7 +286,7 @@
     <value>تذكير</value>
   </data>
   <data name="msgreminder" xml:space="preserve">
-    <value>لا تنس تسجبل مصروفات اليوم</value>
+    <value>لا تنسَ تسجيل مصروفات اليوم</value>
   </data>
   <data name="Cur_DZD" xml:space="preserve">
     <value>دينار جزائري</value>
@@ -319,13 +319,13 @@
     <value>لم يتم اختيار مكان لحفظ نسخة من قاعدة البيانات</value>
   </data>
   <data name="msg_BackUp2" xml:space="preserve">
-    <value>تم انشاء نسخة من قاعدة البيانات</value>
+    <value>تم إنشاء نسخة احتياطية من قاعدة البيانات</value>
   </data>
   <data name="Msg_BackUp3" xml:space="preserve">
-    <value>خطأ في انشاء نسخة من قاعدة البيانات</value>
+    <value>خطأ في إنشاء نسخة احتياطية من قاعدة البيانات</value>
   </data>
   <data name="msg_Restor1" xml:space="preserve">
-    <value>لم يتم العثور على قاعدة البيانات الاحتياطية</value>
+    <value>لم يتم اختيار ملف نسخة احتياطية</value>
   </data>
   <data name="msg_Restor2" xml:space="preserve">
     <value>تمت استعادة قاعدة البيانات بنجاح</value>
@@ -352,7 +352,7 @@
     <value>حفظ</value>
   </data>
   <data name="msg_error1" xml:space="preserve">
-    <value>يجب اختيار الفئة</value>
+    <value>يجب اختيار التصنيف</value>
   </data>
   <data name="msg_error2" xml:space="preserve">
     <value>يجب إدخال المبلغ</value>
@@ -361,7 +361,7 @@
     <value>يجب إدخال المبلغ بشكل صحيح</value>
   </data>
   <data name="msg_error4" xml:space="preserve">
-    <value>يجب ادخال عنوان الصنف أولا</value>
+    <value>يجب إدخال عنوان التصنيف أولاً</value>
   </data>
   <data name="lbl_ItemEdit" xml:space="preserve">
     <value>تعديل العنصر</value>
@@ -370,12 +370,54 @@
     <value>بدون تفاصيل</value>
   </data>
   <data name="msg_Text_Length" xml:space="preserve">
-    <value>يجب أن لا تتجاوز النص 12 حرفا</value>
+    <value>يجب ألا يتجاوز النص 20 حرفاً</value>
   </data>
   <data name="Date" xml:space="preserve">
     <value>التاريخ</value>
   </data>
   <data name="Time" xml:space="preserve">
     <value>الوقت</value>
+  </data>
+  <data name="lblUnknownCategory" xml:space="preserve">
+    <value>تصنيف غير معروف</value>
+  </data>
+  <data name="msg_ErrorTitle" xml:space="preserve">
+    <value>خطأ</value>
+  </data>
+  <data name="msg_Ok" xml:space="preserve">
+    <value>حسناً</value>
+  </data>
+  <data name="msg_ItemNotFound" xml:space="preserve">
+    <value>العنصر غير موجود</value>
+  </data>
+  <data name="msg_NotifyPermissionTitle" xml:space="preserve">
+    <value>تم رفض الإذن</value>
+  </data>
+  <data name="msg_NotifyPermissionDenied" xml:space="preserve">
+    <value>الإشعارات غير مفعّلة. يرجى تفعيلها من إعدادات الجهاز.</value>
+  </data>
+  <data name="msg_NotifyError" xml:space="preserve">
+    <value>تعذر جدولة الإشعار. يرجى المحاولة مرة أخرى.</value>
+  </data>
+  <data name="msg_RestoreConfirmTitle" xml:space="preserve">
+    <value>تأكيد الاستعادة</value>
+  </data>
+  <data name="msg_RestoreConfirmBody" xml:space="preserve">
+    <value>سيتم استبدال قاعدة البيانات الحالية بالنسخة المختارة (مع أخذ نسخة أمان تلقائية قبل الاستبدال). هل تريد المتابعة؟</value>
+  </data>
+  <data name="msg_CategoryNameTooLong" xml:space="preserve">
+    <value>اسم التصنيف يجب ألا يتجاوز {0} حرفاً.</value>
+  </data>
+  <data name="msg_CategoryNameDuplicate" xml:space="preserve">
+    <value>يوجد تصنيف بهذا الاسم مسبقاً.</value>
+  </data>
+  <data name="msg_CategoryDeleteBlockedTitle" xml:space="preserve">
+    <value>لا يمكن حذف التصنيف</value>
+  </data>
+  <data name="msg_CategoryDeleteBlockedBody" xml:space="preserve">
+    <value>لا يمكن حذف التصنيف "{0}" لوجود {1} مصروف مرتبط به. يرجى تعديل أو حذف المصروفات المرتبطة أولاً.</value>
+  </data>
+  <data name="msg_NoteTooLong" xml:space="preserve">
+    <value>الملاحظة يجب ألا تتجاوز {0} حرفاً.</value>
   </data>
 </root>

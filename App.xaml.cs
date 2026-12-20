@@ -23,5 +23,23 @@ namespace ExpenseApp
 
             return new Window(startPage);
         }
+
+        protected override void OnStart()
+        {
+            base.OnStart();
+            if (StartupState.DatabaseError == null)
+            {
+                _ = ReminderScheduler.SyncReminderAsync();
+            }
+        }
+
+        protected override void OnResume()
+        {
+            base.OnResume();
+            if (StartupState.DatabaseError == null)
+            {
+                _ = ReminderScheduler.SyncReminderAsync();
+            }
+        }
     }
 }

@@ -1,6 +1,7 @@
 ﻿using ExpenseApp.Classes;
 using ExpenseApp.ItemsView;
 using ExpenseApp.Models;
+using ExpenseApp.Resources.languag;
 using Microsoft.EntityFrameworkCore;
 using System.Collections.ObjectModel;
 using System.Globalization;
@@ -88,7 +89,7 @@ public partial class StatePage : ContentPage
                     categoryDict.TryGetValue(d.ParentID, out var cat);
                     return new catTree
                     {
-                        Title = cat?.Title ?? "—",
+                        Title = string.IsNullOrWhiteSpace(cat?.Title) ? AppResource.lblUnknownCategory : cat.Title,
                         Cost = d.Amount,
                         Note = d.Note,
                         date = d.Date
@@ -100,7 +101,7 @@ public partial class StatePage : ContentPage
                     decimal catSum = g2.Sum(item => item.Amount);
                     return new catTree
                     {
-                        Title = cat?.Title ?? "—",
+                        Title = string.IsNullOrWhiteSpace(cat?.Title) ? AppResource.lblUnknownCategory : cat.Title,
                         color = cat?.color ?? "#808080",
                         Cost = catSum,
                         Amount = catSum.ToString("C", _culture)

@@ -33,6 +33,7 @@
     <Compile Include="..\Classes\SchemaComparer.cs" Link="AppCode\Classes\SchemaComparer.cs" />
     <Compile Include="..\Classes\SqliteBackupManager.cs" Link="AppCode\Classes\SqliteBackupManager.cs" />
     <Compile Include="..\Classes\ExpenseDeletionLogic.cs" Link="AppCode\Classes\ExpenseDeletionLogic.cs" />
+    <Compile Include="..\Classes\ReminderScheduleLogic.cs" Link="AppCode\Classes\ReminderScheduleLogic.cs" />
   </ItemGroup>
 
 </Project>

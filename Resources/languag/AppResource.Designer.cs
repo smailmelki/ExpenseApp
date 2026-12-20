@@ -848,5 +848,117 @@ namespace ExpenseApp.Resources.languag {
                 return ResourceManager.GetString("Time", resourceCulture);
             }
         }
+
+        internal static string lblUnknownCategory
+        {
+            get
+            {
+                return ResourceManager.GetString("lblUnknownCategory", resourceCulture);
+            }
+        }
+
+        internal static string msg_ErrorTitle
+        {
+            get
+            {
+                return ResourceManager.GetString("msg_ErrorTitle", resourceCulture);
+            }
+        }
+
+        internal static string msg_Ok
+        {
+            get
+            {
+                return ResourceManager.GetString("msg_Ok", resourceCulture);
+            }
+        }
+
+        internal static string msg_ItemNotFound
+        {
+            get
+            {
+                return ResourceManager.GetString("msg_ItemNotFound", resourceCulture);
+            }
+        }
+
+        internal static string msg_NotifyPermissionTitle
+        {
+            get
+            {
+                return ResourceManager.GetString("msg_NotifyPermissionTitle", resourceCulture);
+            }
+        }
+
+        internal static string msg_NotifyPermissionDenied
+        {
+            get
+            {
+                return ResourceManager.GetString("msg_NotifyPermissionDenied", resourceCulture);
+            }
+        }
+
+        internal static string msg_NotifyError
+        {
+            get
+            {
+                return ResourceManager.GetString("msg_NotifyError", resourceCulture);
+            }
+        }
+
+        internal static string msg_RestoreConfirmTitle
+        {
+            get
+            {
+                return ResourceManager.GetString("msg_RestoreConfirmTitle", resourceCulture);
+            }
+        }
+
+        internal static string msg_RestoreConfirmBody
+        {
+            get
+            {
+                return ResourceManager.GetString("msg_RestoreConfirmBody", resourceCulture);
+            }
+        }
+
+        internal static string msg_CategoryNameTooLong
+        {
+            get
+            {
+                return ResourceManager.GetString("msg_CategoryNameTooLong", resourceCulture);
+            }
+        }
+
+        internal static string msg_CategoryNameDuplicate
+        {
+            get
+            {
+                return ResourceManager.GetString("msg_CategoryNameDuplicate", resourceCulture);
+            }
+        }
+
+        internal static string msg_CategoryDeleteBlockedTitle
+        {
+            get
+            {
+                return ResourceManager.GetString("msg_CategoryDeleteBlockedTitle", resourceCulture);
+            }
+        }
+
+        internal static string msg_CategoryDeleteBlockedBody
+        {
+            get
+            {
+                return ResourceManager.GetString("msg_CategoryDeleteBlockedBody", resourceCulture);
+            }
+        }
+
+        internal static string msg_NoteTooLong
+        {
+            get
+            {
+                return ResourceManager.GetString("msg_NoteTooLong", resourceCulture);
+            }
+        }
     }
 }

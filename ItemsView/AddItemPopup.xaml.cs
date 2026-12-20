@@ -116,10 +116,7 @@ public partial class AddItemPopup : Popup<DetailItem?>
         }
         if (!string.IsNullOrWhiteSpace(TxtNote.Text) && TxtNote.Text.Trim().Length > MaxNoteLength)
         {
-            bool isArabic = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName.Equals("ar", StringComparison.OrdinalIgnoreCase);
-            string msg = isArabic
-                ? $"الملاحظة يجب ألا تتجاوز {MaxNoteLength} حرفاً."
-                : $"Note must be {MaxNoteLength} characters or fewer.";
+            string msg = string.Format(AppResource.msg_NoteTooLong, MaxNoteLength);
             await Toast.Make(msg, ToastDuration.Short, 14).Show();
             return false;
         }

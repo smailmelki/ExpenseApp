@@ -48,21 +48,8 @@ public partial class HomePage : ContentPage
     {
         using var db = new DBContext();
         var today = DateTime.Today;
-        var tomorrow = today.AddDays(1);
 
-        var todayRows = (from d in db.DetailItems.AsNoTracking()
-                         where d.Date >= today && d.Date < tomorrow
-                         join t in db.TreeItems.AsNoTracking() on d.ParentID equals t.ID
-                         orderby d.Date descending
-                         select new
-                         {
-                             d.ID,
-                             d.ParentID,
-                             CategoryTitle = t.Title,
-                             d.Note,
-                             d.Date,
-                             d.Amount
-                         }).ToList();
+        var todayRows = ExpenseSummaryLogic.GetDayExpenses(db, today, AppResource.lblUnknownCategory);
 
         items = todayRows.Select(r => new ExpensView
         {
@@ -103,7 +90,7 @@ public partial class HomePage : ContentPage
         }
         catch (Exception ex)
         {
-            await DisplayAlertAsync("Error", ex.Message, "OK");
+            await DisplayAlertAsync(AppResource.msg_ErrorTitle, ex.Message, AppResource.msg_Ok);
         }
         finally
         {
@@ -132,13 +119,14 @@ public partial class HomePage : ContentPage
             var selectedItem = items.FirstOrDefault(i => i.ID == id);
             if (selectedItem == null)
             {
-                await DisplayAlertAsync("Error", "Item not found", "OK");
+                await DisplayAlertAsync(AppResource.msg_ErrorTitle, AppResource.msg_ItemNotFound, AppResource.msg_Ok);
                 return;
             }
 
+            string questionMark = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName.Equals("ar", StringComparison.OrdinalIgnoreCase) ? "؟" : "?";
             bool confirmDelete = await DisplayAlertAsync(
                 AppResource.lblDelete,
-                $"{AppResource.lblDeleteMsg} {selectedItem.Title}?",
+                $"{AppResource.lblDeleteMsg} {selectedItem.Title}{questionMark}",
                 AppResource.lblYes,
                 AppResource.lblNo
             );
@@ -156,7 +144,7 @@ public partial class HomePage : ContentPage
         }
         catch (Exception ex)
         {
-            await DisplayAlertAsync("Error", ex.Message, "OK");
+            await DisplayAlertAsync(AppResource.msg_ErrorTitle, ex.Message, AppResource.msg_Ok);
             GetData();
         }
         finally
@@ -215,7 +203,7 @@ public partial class HomePage : ContentPage
         }
         catch (Exception ex)
         {
-            await DisplayAlertAsync("Error", ex.Message, "OK");
+            await DisplayAlertAsync(AppResource.msg_ErrorTitle, ex.Message, AppResource.msg_Ok);
             GetData();
         }
     }
@@ -232,7 +220,7 @@ public partial class HomePage : ContentPage
             var selectedItem = items.FirstOrDefault(i => i.ID == id);
             if (selectedItem == null)
             {
-                await DisplayAlertAsync("Error", "Item not found", "OK");
+                await DisplayAlertAsync(AppResource.msg_ErrorTitle, AppResource.msg_ItemNotFound, AppResource.msg_Ok);
                 return;
             }
 
@@ -257,7 +245,7 @@ public partial class HomePage : ContentPage
         }
         catch (Exception ex)
         {
-            await DisplayAlertAsync("Error", ex.Message, "OK");
+            await DisplayAlertAsync(AppResource.msg_ErrorTitle, ex.Message, AppResource.msg_Ok);
         }
         finally
         {

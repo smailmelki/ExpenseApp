@@ -112,7 +112,7 @@ public partial class SettingPage : ContentPage
         await Toast.Make(AppResource.msg_Saved, ToastDuration.Short, 14).Show();
     }
     /// <summary>
-    /// حفظ العملة ورصيد المحفضة
+    /// حفظ العملة ورصيد المحفظة
     /// </summary>
     /// <param name="sender"></param>
     /// <param name="e"></param>
@@ -165,7 +165,7 @@ public partial class SettingPage : ContentPage
                 await DisplayAlertAsync(
                     AppResource.msg_BackUp2,
                     savedName.Length > 0 ? savedName : AppResource.msg_BackUp2,
-                    "OK");
+                    AppResource.msg_Ok);
             }
             else if (result.SaveStepFailed)
             {
@@ -174,7 +174,7 @@ public partial class SettingPage : ContentPage
             }
             else
             {
-                await DisplayAlertAsync(AppResource.Msg_BackUp3, result.Message, "OK");
+                await DisplayAlertAsync(AppResource.Msg_BackUp3, result.Message, AppResource.msg_Ok);
             }
         }
         finally
@@ -201,12 +201,9 @@ public partial class SettingPage : ContentPage
                 return;
             }
 
-            bool isArabic = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName.Equals("ar", StringComparison.OrdinalIgnoreCase);
             bool confirm = await DisplayAlertAsync(
-                isArabic ? "تأكيد الاستعادة" : "Confirm Restore",
-                isArabic
-                    ? "سيتم استبدال قاعدة البيانات الحالية بالنسخة المختارة (مع أخذ نسخة أمان تلقائية قبل الاستبدال). هل تريد المتابعة؟"
-                    : "The current database will be replaced by the selected backup (an automatic safety backup will be created first). Continue?",
+                AppResource.msg_RestoreConfirmTitle,
+                AppResource.msg_RestoreConfirmBody,
                 AppResource.lblYes,
                 AppResource.lblNo);
 
@@ -226,7 +223,7 @@ public partial class SettingPage : ContentPage
             }
             else
             {
-                await DisplayAlertAsync(AppResource.msg_Restore3, result.Message, "OK");
+                await DisplayAlertAsync(AppResource.msg_Restore3, result.Message, AppResource.msg_Ok);
             }
         }
         catch
@@ -330,12 +327,23 @@ public partial class SettingPage : ContentPage
         Tools.SaveNotify();
 
 #if ANDROID
-        // إلغاء جميع الإشعارات الحالية
-        _notificationService.CancelAll();
+        string? alertTitle = null;
+        string? alertMessage = null;
 
-        if (SwNotify.IsToggled && double.TryParse(NotifyTime, NumberStyles.Any, CultureInfo.InvariantCulture, out double hours) && hours > 0)
+        bool applied = await ReminderScheduler.ApplyUserSettingsAsync(
+            _notificationService,
+            SwNotify.IsToggled,
+            NotifyTime,
+            onAlert: (title, msg) =>
+            {
+                alertTitle = title;
+                alertMessage = msg;
+            });
+
+        if (!applied && !string.IsNullOrEmpty(alertMessage))
         {
-            ScheduleNotificationEveryHours(hours);
+            await DisplayAlertAsync(alertTitle ?? AppResource.msg_ErrorTitle, alertMessage, AppResource.msg_Ok);
+            return;
         }
 #endif
 
@@ -377,7 +385,7 @@ public partial class SettingPage : ContentPage
                 bool granted = await _notificationService.RequestNotificationPermission();
                 if (!granted)
                 {
-                    await DisplayAlertAsync("Permission Denied", "Notifications are not enabled. Please enable them from settings.", "OK");
+                    await DisplayAlertAsync(AppResource.msg_NotifyPermissionTitle, AppResource.msg_NotifyPermissionDenied, AppResource.msg_Ok);
                     return;
                 }
             }
@@ -386,48 +394,9 @@ public partial class SettingPage : ContentPage
         }
         catch (Exception)
         {
-            await DisplayAlertAsync("Error", "Failed to show notification. Please try again.", "OK");
+            await DisplayAlertAsync(AppResource.msg_ErrorTitle, AppResource.msg_NotifyError, AppResource.msg_Ok);
         }
     }
-
-    private async void ScheduleNotificationEveryHours(double hoursN)
-    {
-        const int reminderNotificationId = 1001;
-        var notification = new NotificationRequest
-        {
-            NotificationId = reminderNotificationId,
-            CategoryType = NotificationCategoryType.Alarm,
-            Title = AppResource.lblreminder,
-            Description = AppResource.msgreminder,
-            Schedule = new NotificationRequestSchedule
-            {
-                NotifyTime = DateTime.Now.AddSeconds(3), // وقت بدء الإشعار
-                RepeatType = NotificationRepeat.TimeInterval,
-                NotifyRepeatInterval = TimeSpan.FromHours(hoursN) // تكرار الإشعار كل عدد الساعات المحددة
-            }
-        };
-
-        // عرض الإشعار
-        try
-        {
-            if (!await _notificationService.AreNotificationsEnabled())
-            {
-                bool granted = await _notificationService.RequestNotificationPermission();
-                if (!granted)
-                {
-                    await DisplayAlertAsync("Permission Denied", "Notifications are not enabled. Please enable them from settings.", "OK");
-                    return;
-                }
-            }
-
-            await _notificationService.Show(notification);
-        }
-        catch (Exception)
-        {
-            await DisplayAlertAsync("Error", "Failed to show notification. Please try again.", "OK");
-        }
-    }
-
 
     #endregion
 }
