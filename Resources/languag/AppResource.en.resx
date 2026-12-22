@@ -420,4 +420,31 @@
   <data name="msg_NoteTooLong" xml:space="preserve">
     <value>Note must be {0} characters or fewer.</value>
   </data>
+  <data name="lblSearchByDateRange" xml:space="preserve">
+    <value>Search by Date Range</value>
+  </data>
+  <data name="lblFromDate" xml:space="preserve">
+    <value>From Date</value>
+  </data>
+  <data name="lblToDate" xml:space="preserve">
+    <value>To Date</value>
+  </data>
+  <data name="btnSearch" xml:space="preserve">
+    <value>Search</value>
+  </data>
+  <data name="btnClearSearch" xml:space="preserve">
+    <value>Clear</value>
+  </data>
+  <data name="lblSearchPeriodTotal" xml:space="preserve">
+    <value>Period Total:</value>
+  </data>
+  <data name="lblSearchResultsCount" xml:space="preserve">
+    <value>Transactions: {0}</value>
+  </data>
+  <data name="lblSearchNoResults" xml:space="preserve">
+    <value>No expenses found for the selected date range.</value>
+  </data>
+  <data name="msg_InvalidDateRange" xml:space="preserve">
+    <value>Start date cannot be after end date.</value>
+  </data>
 </root>

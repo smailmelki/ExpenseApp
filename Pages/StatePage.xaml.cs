@@ -1,4 +1,5 @@
-﻿using ExpenseApp.Classes;
+﻿using CommunityToolkit.Maui.Core;
+using ExpenseApp.Classes;
 using ExpenseApp.ItemsView;
 using ExpenseApp.Models;
 using ExpenseApp.Resources.languag;
@@ -15,6 +16,7 @@ public partial class StatePage : ContentPage
     private CultureInfo _dateCulture = CultureManeger.GetDateCulture();
     private bool _isBusy;
     private bool _isInitializingPicker;
+    private bool _isSearchActive;
 
     public StatePage()
     {
@@ -22,6 +24,7 @@ public partial class StatePage : ContentPage
         FlowDirection = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft
             ? FlowDirection.RightToLeft
             : FlowDirection.LeftToRight;
+        ResetDatePickers();
     }
 
     protected override void OnAppearing()
@@ -34,6 +37,18 @@ public partial class StatePage : ContentPage
         {
             FillData(selectedYear);
         }
+
+        if (_isSearchActive)
+        {
+            RunDateRangeSearch(showValidationAlert: false);
+        }
+    }
+
+    private void ResetDatePickers()
+    {
+        var today = DateTime.Today;
+        dpFromDate.Date = new DateTime(today.Year, today.Month, 1);
+        dpToDate.Date = today;
     }
 
     private void FillPicker()
@@ -123,6 +138,89 @@ public partial class StatePage : ContentPage
         }
     }
 
+    private void expDateSearch_ExpandedChanged(object sender, ExpandedChangedEventArgs e)
+    {
+        lblSearchArrow.Text = e.IsExpanded ? "▴" : "▾";
+    }
+
+    private async void btnSearch_Clicked(object sender, EventArgs e)
+    {
+        if (_isBusy) return;
+        _isBusy = true;
+        try
+        {
+            if (dpFromDate.Date is not DateTime fromDate || dpToDate.Date is not DateTime toDate)
+            {
+                await DisplayAlertAsync(AppResource.msg_ErrorTitle, AppResource.msg_InvalidDateRange, AppResource.msg_Ok);
+                return;
+            }
+
+            if (fromDate.Date > toDate.Date)
+            {
+                await DisplayAlertAsync(AppResource.msg_ErrorTitle, AppResource.msg_InvalidDateRange, AppResource.msg_Ok);
+                return;
+            }
+
+            RunDateRangeSearch(showValidationAlert: false);
+        }
+        finally
+        {
+            _isBusy = false;
+        }
+    }
+
+    private void RunDateRangeSearch(bool showValidationAlert)
+    {
+        if (dpFromDate.Date is not DateTime fromDate || dpToDate.Date is not DateTime toDate)
+            return;
+
+        using var db = new DBContext();
+        var result = ExpenseSummaryLogic.SearchExpensesByDateRange(
+            db,
+            fromDate,
+            toDate,
+            AppResource.lblUnknownCategory);
+
+        if (!result.IsValid)
+        {
+            if (showValidationAlert)
+            {
+                _ = DisplayAlertAsync(AppResource.msg_ErrorTitle, AppResource.msg_InvalidDateRange, AppResource.msg_Ok);
+            }
+            return;
+        }
+
+        var viewItems = result.Items.Select(r => new SearchExpenseItem
+        {
+            ID = r.ID,
+            CategoryTitle = r.CategoryTitle,
+            Note = string.IsNullOrWhiteSpace(r.Note) ? string.Empty : r.Note,
+            HasNote = !string.IsNullOrWhiteSpace(r.Note),
+            Amount = r.Amount.ToString("C", _culture),
+            DateText = r.Date.ToString("dd MMMM yyyy", _dateCulture),
+            TimeText = r.Date.ToString("HH:mm", _dateCulture)
+        }).ToList();
+
+        CollectionSearchResults.ItemsSource = viewItems;
+        lblSearchTotal.Text = result.Total.ToString("C", _culture);
+        lblSearchCount.Text = string.Format(AppResource.lblSearchResultsCount, result.Count);
+
+        _isSearchActive = true;
+        SearchResultsContainer.IsVisible = true;
+        CollectionItemView.IsVisible = false;
+    }
+
+    private void btnClearSearch_Clicked(object sender, EventArgs e)
+    {
+        _isSearchActive = false;
+        ResetDatePickers();
+        CollectionSearchResults.ItemsSource = null;
+        lblSearchTotal.Text = 0m.ToString("C", _culture);
+        lblSearchCount.Text = string.Empty;
+        SearchResultsContainer.IsVisible = false;
+        CollectionItemView.IsVisible = true;
+    }
+
     private async void Button_Clicked(object sender, EventArgs e)
     {
         if (_isBusy) return;
@@ -159,4 +257,15 @@ public class catTree
     public string? color { get; set; }
     public string? Note { get; set; }
     public DateTime date { get; set; }
+}
+
+public class SearchExpenseItem
+{
+    public int ID { get; set; }
+    public string CategoryTitle { get; set; } = string.Empty;
+    public string Note { get; set; } = string.Empty;
+    public bool HasNote { get; set; }
+    public string Amount { get; set; } = string.Empty;
+    public string DateText { get; set; } = string.Empty;
+    public string TimeText { get; set; } = string.Empty;
 }

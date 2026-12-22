@@ -6,7 +6,7 @@
              xmlns:local="clr-namespace:ExpenseApp.Pages"
              x:Class="ExpenseApp.Pages.StatePage"
              Title="{x:Static lang:AppResource.statisticTitle}">
-    <Grid RowDefinitions="Auto,Auto,*" Padding="14" RowSpacing="10">
+    <Grid RowDefinitions="Auto,Auto,Auto,*" Padding="14" RowSpacing="10">
         <HorizontalStackLayout Grid.Row="0" HorizontalOptions="Center" Spacing="8">
             <Label Text="{x:Static lang:AppResource.lblStatisYearly}" FontSize="20" FontAttributes="Bold" VerticalOptions="Center" />
             <Picker x:Name="pkrYear" FontSize="20" FontAttributes="Bold" SelectedIndexChanged="pkrYear_SelectedIndexChanged"/>
@@ -15,7 +15,127 @@
             <Label Text="{x:Static lang:AppResource.lblStatisTotal}" FontSize="16" VerticalOptions="Center" Opacity="0.8"/>
             <Label x:Name="lblYear" Text="0.00" FontSize="18" FontAttributes="Bold" VerticalOptions="Center" />
         </HorizontalStackLayout>
-        <CollectionView Grid.Row="2" x:Name="CollectionItemView" EmptyView="{x:Static lang:AppResource.EmptyCollection}">
+
+        <Border Grid.Row="2"
+                StrokeShape="RoundRectangle 12"
+                StrokeThickness="0.5"
+                Stroke="{AppThemeBinding Light={StaticResource Gray300}, Dark={StaticResource Gray600}}"
+                BackgroundColor="{AppThemeBinding Light={StaticResource Gray100}, Dark={StaticResource Gray900}}"
+                Padding="12,8">
+            <toolkit:Expander x:Name="expDateSearch" ExpandedChanged="expDateSearch_ExpandedChanged">
+                <toolkit:Expander.Header>
+                    <Grid ColumnDefinitions="*,Auto" RowDefinitions="34" ColumnSpacing="8">
+                        <Label Grid.Column="0"
+                               Text="{x:Static lang:AppResource.lblSearchByDateRange}"
+                               FontSize="15"
+                               FontAttributes="Bold"
+                               VerticalOptions="Center"/>
+                        <Label Grid.Column="1"
+                               x:Name="lblSearchArrow"
+                               Text="▾"
+                               FontSize="16"
+                               VerticalOptions="Center"
+                               HorizontalOptions="Center"/>
+                    </Grid>
+                </toolkit:Expander.Header>
+                <toolkit:Expander.Content>
+                    <VerticalStackLayout Spacing="10" Padding="0,8,0,4">
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                            <VerticalStackLayout Grid.Column="0" Spacing="4">
+                                <Label Text="{x:Static lang:AppResource.lblFromDate}" FontSize="13" Opacity="0.8"/>
+                                <DatePicker x:Name="dpFromDate" Format="dd/MM/yyyy" FontSize="14"/>
+                            </VerticalStackLayout>
+                            <VerticalStackLayout Grid.Column="1" Spacing="4">
+                                <Label Text="{x:Static lang:AppResource.lblToDate}" FontSize="13" Opacity="0.8"/>
+                                <DatePicker x:Name="dpToDate" Format="dd/MM/yyyy" FontSize="14"/>
+                            </VerticalStackLayout>
+                        </Grid>
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                            <Button Grid.Column="0"
+                                    x:Name="btnSearch"
+                                    Text="{x:Static lang:AppResource.btnSearch}"
+                                    Clicked="btnSearch_Clicked"
+                                    BackgroundColor="Orange"
+                                    TextColor="White"
+                                    MinimumHeightRequest="38"
+                                    HeightRequest="38"
+                                    CornerRadius="19"
+                                    FontSize="14"/>
+                            <Button Grid.Column="1"
+                                    x:Name="btnClearSearch"
+                                    Text="{x:Static lang:AppResource.btnClearSearch}"
+                                    Clicked="btnClearSearch_Clicked"
+                                    BackgroundColor="{StaticResource Gray500}"
+                                    TextColor="White"
+                                    MinimumHeightRequest="38"
+                                    HeightRequest="38"
+                                    CornerRadius="19"
+                                    FontSize="14"/>
+                        </Grid>
+                    </VerticalStackLayout>
+                </toolkit:Expander.Content>
+            </toolkit:Expander>
+        </Border>
+
+        <Grid Grid.Row="3" x:Name="SearchResultsContainer" RowDefinitions="Auto,*" RowSpacing="8" IsVisible="False">
+            <Border Grid.Row="0"
+                    StrokeShape="RoundRectangle 12"
+                    StrokeThickness="0.5"
+                    Stroke="{AppThemeBinding Light={StaticResource Gray300}, Dark={StaticResource Gray600}}"
+                    BackgroundColor="{AppThemeBinding Light={StaticResource Gray100}, Dark={StaticResource Gray900}}"
+                    Padding="12,8">
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                    <HorizontalStackLayout Grid.Column="0" Spacing="6" VerticalOptions="Center">
+                        <Label Text="{x:Static lang:AppResource.lblSearchPeriodTotal}" FontSize="14" Opacity="0.85" VerticalOptions="Center"/>
+                        <Label x:Name="lblSearchTotal" Text="0.00" FontSize="16" FontAttributes="Bold" VerticalOptions="Center"/>
+                    </HorizontalStackLayout>
+                    <Label Grid.Column="1" x:Name="lblSearchCount" FontSize="13" Opacity="0.8" VerticalOptions="Center"/>
+                </Grid>
+            </Border>
+
+            <CollectionView Grid.Row="1"
+                            x:Name="CollectionSearchResults"
+                            EmptyView="{x:Static lang:AppResource.lblSearchNoResults}">
+                <CollectionView.ItemsLayout>
+                    <LinearItemsLayout Orientation="Vertical" ItemSpacing="6"/>
+                </CollectionView.ItemsLayout>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="local:SearchExpenseItem">
+                        <Border Padding="12,10"
+                                StrokeShape="RoundRectangle 12"
+                                StrokeThickness="0.5"
+                                Stroke="{AppThemeBinding Light={StaticResource Gray200}, Dark={StaticResource Gray600}}"
+                                BackgroundColor="{AppThemeBinding Light={StaticResource White}, Dark={StaticResource Gray900}}">
+                            <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto" ColumnSpacing="8" RowSpacing="2">
+                                <Label Grid.Column="0" Grid.Row="0"
+                                       Text="{Binding CategoryTitle}"
+                                       FontSize="15"
+                                       FontAttributes="Bold"
+                                       LineBreakMode="TailTruncation"
+                                       VerticalOptions="Center"/>
+                                <Label Grid.Column="1" Grid.Row="0" Grid.RowSpan="3"
+                                       Text="{Binding Amount}"
+                                       FontSize="15"
+                                       FontAttributes="Bold"
+                                       VerticalOptions="Center"/>
+                                <Label Grid.Column="0" Grid.Row="1"
+                                       Text="{Binding Note}"
+                                       IsVisible="{Binding HasNote}"
+                                       FontSize="13"
+                                       Opacity="0.85"
+                                       LineBreakMode="TailTruncation"/>
+                                <HorizontalStackLayout Grid.Column="0" Grid.Row="2" Spacing="8">
+                                    <Label Text="{Binding DateText}" FontSize="12" Opacity="0.7" VerticalOptions="Center"/>
+                                    <Label Text="{Binding TimeText}" FontSize="12" Opacity="0.7" VerticalOptions="Center"/>
+                                </HorizontalStackLayout>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </Grid>
+
+        <CollectionView Grid.Row="3" x:Name="CollectionItemView" EmptyView="{x:Static lang:AppResource.EmptyCollection}">
             <CollectionView.ItemsLayout>
                 <LinearItemsLayout Orientation="Vertical" ItemSpacing="8"/>
             </CollectionView.ItemsLayout>

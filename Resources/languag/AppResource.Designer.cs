@@ -960,5 +960,77 @@ namespace ExpenseApp.Resources.languag {
                 return ResourceManager.GetString("msg_NoteTooLong", resourceCulture);
             }
         }
+
+        internal static string lblSearchByDateRange
+        {
+            get
+            {
+                return ResourceManager.GetString("lblSearchByDateRange", resourceCulture);
+            }
+        }
+
+        internal static string lblFromDate
+        {
+            get
+            {
+                return ResourceManager.GetString("lblFromDate", resourceCulture);
+            }
+        }
+
+        internal static string lblToDate
+        {
+            get
+            {
+                return ResourceManager.GetString("lblToDate", resourceCulture);
+            }
+        }
+
+        internal static string btnSearch
+        {
+            get
+            {
+                return ResourceManager.GetString("btnSearch", resourceCulture);
+            }
+        }
+
+        internal static string btnClearSearch
+        {
+            get
+            {
+                return ResourceManager.GetString("btnClearSearch", resourceCulture);
+            }
+        }
+
+        internal static string lblSearchPeriodTotal
+        {
+            get
+            {
+                return ResourceManager.GetString("lblSearchPeriodTotal", resourceCulture);
+            }
+        }
+
+        internal static string lblSearchResultsCount
+        {
+            get
+            {
+                return ResourceManager.GetString("lblSearchResultsCount", resourceCulture);
+            }
+        }
+
+        internal static string lblSearchNoResults
+        {
+            get
+            {
+                return ResourceManager.GetString("lblSearchNoResults", resourceCulture);
+            }
+        }
+
+        internal static string msg_InvalidDateRange
+        {
+            get
+            {
+                return ResourceManager.GetString("msg_InvalidDateRange", resourceCulture);
+            }
+        }
     }
 }

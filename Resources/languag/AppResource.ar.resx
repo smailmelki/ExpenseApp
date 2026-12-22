@@ -420,4 +420,31 @@
   <data name="msg_NoteTooLong" xml:space="preserve">
     <value>الملاحظة يجب ألا تتجاوز {0} حرفاً.</value>
   </data>
+  <data name="lblSearchByDateRange" xml:space="preserve">
+    <value>البحث بين تاريخين</value>
+  </data>
+  <data name="lblFromDate" xml:space="preserve">
+    <value>من تاريخ</value>
+  </data>
+  <data name="lblToDate" xml:space="preserve">
+    <value>إلى تاريخ</value>
+  </data>
+  <data name="btnSearch" xml:space="preserve">
+    <value>بحث</value>
+  </data>
+  <data name="btnClearSearch" xml:space="preserve">
+    <value>مسح</value>
+  </data>
+  <data name="lblSearchPeriodTotal" xml:space="preserve">
+    <value>إجمالي الفترة:</value>
+  </data>
+  <data name="lblSearchResultsCount" xml:space="preserve">
+    <value>عدد العمليات: {0}</value>
+  </data>
+  <data name="lblSearchNoResults" xml:space="preserve">
+    <value>لا توجد مصروفات خلال الفترة المحددة.</value>
+  </data>
+  <data name="msg_InvalidDateRange" xml:space="preserve">
+    <value>تاريخ البداية لا يمكن أن يكون بعد تاريخ النهاية.</value>
+  </data>
 </root>
