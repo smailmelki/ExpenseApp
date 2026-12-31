@@ -1,45 +1,50 @@
 # طبقة الأتمتة وتكامل الذكاء الاصطناعي (Masrofi / ExpenseApp Automation)
 
-تضيف هذه الطبقة واجهة أتمتة محلية وآمنة تتيح لوكلاء الذكاء الاصطناعي المتوافقين مع **MCP (Model Context Protocol)** مثل Gemini وClaude وسكربتات PowerShell التفاعل مع بيانات وعمليات تطبيق **مصروفي (ExpenseApp)** الموجودة فعلياً فقط، دون تعديل وظائف التطبيق أو مخطط قاعدة البيانات (`ExpenseDB.db`).
+تضيف هذه الطبقة واجهة أتمتة محلية وآمنة تتيح لوكلاء الذكاء الاصطناعي المتوافقين مع **MCP (Model Context Protocol)** عبر `stdio` أو **Streamable HTTP**، وكذلك أي عميل يدعم **REST / OpenAPI** (مثل Gemini وClaude وChatGPT Custom Actions وسكربتات PowerShell) التفاعل مع بيانات وعمليات تطبيق **مصروفي (ExpenseApp)** على **Windows وAndroid**، مع الحفاظ التام على جدولي قاعدة البيانات الأصليين (`TreeItem` و`DetailItem`).
 
 ---
 
 ## 1. المعمارية
 
 ```text
-عملاء الذكاء الاصطناعي (Gemini / Claude / أي عميل MCP)     سكربتات PowerShell
-                       ↓                                          ↓
-                ExpenseApp.Mcp                              ExpenseApp.Cli
-          (خادم MCP عبر stdio JSON-RPC)                     (masrofi-cli --json)
-                       └───────────────┬──────────────────────────┘
-                                       ↓
-                              ExpenseApp.Automation
-     (CommandRegistry + CommandValidator + PermissionManager + IdempotencyStore + AuditLogger)
-                                       ↓
-               الكلاسات الحالية في ExpenseApp (دون تكرار المنطق المالي)
-     AmountHelper • CategoryLogic • ExpenseEditorLogic • ExpenseDeletionLogic
-     ExpenseSummaryLogic • SqliteBackupManager • SchemaComparer • DBContext
-                                       ↓
-           SQLite: ExpenseDB.db (مخطط أصلي غير معدَّل) + ExpenseAutomation.db (منفصل)
+أي عميل ذكاء اصطناعي (MCP stdio / MCP Streamable HTTP / REST OpenAPI)     PowerShell
+         │                                     │                                │
+         ▼                                     ▼                                ▼
+  ExpenseApp.Mcp                    ExpenseApp.Api / الخادم المدمج        ExpenseApp.Cli
+  (stdio JSON-RPC)               (Windows & Android أثناء فتح التطبيق)    (masrofi-cli --json)
+         │                         /mcp • /api/v1/* • /openapi.json              │
+         └─────────────────────────────────────┬────────────────────────────────┘
+                                               ▼
+                                     ExpenseApp.Automation
+    (CommandRegistry + CommandValidator + PermissionManager + IdempotencyStore + AuditLogger)
+                                               ▼
+                      الكلاسات الحالية في ExpenseApp (دون تكرار المنطق المالي)
+            AmountHelper • CategoryLogic • ExpenseEditorLogic • ExpenseDeletionLogic
+            ExpenseSummaryLogic • SqliteBackupManager • SchemaComparer • DBContext
+                                               ▼
+                  SQLite: ExpenseDB.db (مخطط أصلي غير معدَّل) + ExpenseAutomation.db (منفصل)
 ```
 
 ### قرارات التصميم الأساسية
 - **عدم تعديل المخطط الأصلي:** تبقى جداول `ExpenseDB.db` مقتصرة على `TreeItem` و`DetailItem` والترحيلات الأربعة الحالية (`20261215000001` حتى `20261217000004`)، ويبقى `SchemaComparer.RequiredAppTables` كما هو.
 - **قاعدة بيانات أتمتة منفصلة:** يُخزَّن سجل التدقيق (`AutomationAuditLog`) ومفاتيح منع التكرار (`AutomationIdempotency`) في ملف منفصل هو `ExpenseAutomation.db`.
 - **دقة الحسابات المالية:** جميع الحسابات والمجاميع والمقارنات والمتبقي من الميزانية تُحسب داخل `ExpenseSummaryLogic` و`AmountHelper` بدقة `decimal`.
+- **خادم HTTP/MCP مدمج بدون الاعتماد على ASP.NET:** يعتمد `EmbeddedAutomationServer` على `TcpListener` مباشرةً، لذلك يعمل بنفس الشيفرة في `ExpenseApp.Api` وفي تطبيق MAUI على **Windows وAndroid**.
+- **تحديث تلقائي للواجهة:** عند أي إضافة/تعديل/حذف أو استعادة عبر الخادم المدمج، يطلق `LocalAutomationBridge.DataChanged` لإعادة تحديث `HomePage` فوراً على خيط الواجهة، كما يصدر التطبيق ملف `automation-settings.json` غير حساس عند الإقلاع أو حفظ الإعدادات.
 - **حماية تعدد العمليات:** لا تستدعي العمليات الخارجية `DatabaseInitializer.ClearAbandonedMigrationLock` على قاعدة البيانات الحية؛ وتستخدم بدلاً من ذلك `busy_timeout` وبوابة صيانة `SemaphoreSlim` مع ملف قفل مشترك بين العمليات (`.masrofi_automation_*.lock`) وفتح القاعدة بوضع `ReadOnly` لعمليات القراءة.
-- **عدم إضافة خادم HTTP دائم (`ExpenseApp.Api`):** تم الاكتفاء بالتنسيق المحلي عبر القفل المشترك و`busy_timeout` لتقليل سطح الهجوم وتجنب فتح منافذ محلية أو افتراض عمل خادم خلفية على Android.
 
 ---
 
-## 2. المشاريع الجديدة
+## 2. المشاريع
 
 | المشروع | النوع | الوظيفة |
 |---|---|---|
-| `ExpenseApp.Automation` | مكتبة `net10.0` | محرك الأوامر المركزي والتحقق والصلاحيات ومنع التكرار وسجل التدقيق وعزل الأخطاء |
-| `ExpenseApp.Mcp` | تطبيق `net10.0` | خادم **MCP** عبر `stdio` (JSON-RPC 2.0) يتيح أدوات منظمة لعملاء الذكاء الاصطناعي |
-| `ExpenseApp.Cli` | تطبيق `net10.0` (`masrofi-cli`) | أداة سطر أوامر خفيفة تدعم `--json` للاستخدام من PowerShell والسكربتات |
-| `ExpenseApp.Automation.Tests` | اختبارات xUnit `net10.0` | اختبارات وحدة وتكامل شاملة للأوامر والصلاحيات و`ExpenseApp.Mcp` و`masrofi-cli` |
+| `ExpenseApp.Automation` | مكتبة `net10.0` | محرك الأوامر المركزي + MCP (`stdio`/HTTP) + `EmbeddedAutomationServer` + OpenAPI + المصادقة ومحدد المعدل |
+| `ExpenseApp.Mcp` | تطبيق `net10.0` | خادم **MCP** عبر `stdio` (JSON-RPC 2.0) |
+| `ExpenseApp.Api` | تطبيق `net10.0` | خادم **REST + OpenAPI 3.0.3 + MCP Streamable HTTP** مستقل |
+| `ExpenseApp.Cli` | تطبيق `net10.0` (`masrofi-cli`) | أداة سطر أوامر خفيفة تدعم `--json` لـ PowerShell والسكربتات |
+| `ExpenseApp` (Windows & Android) | تطبيق MAUI | يتضمن `LocalAutomationBridge` وبطاقة **الأتمتة والذكاء الاصطناعي (MCP / API)** في `SettingPage` (معطّلة افتراضياً) |
+| `ExpenseApp.Automation.Tests` | اختبارات xUnit `net10.0` | اختبارات وحدة وتكامل شاملة للأوامر و`ExpenseApp.Mcp` و`masrofi-cli` و`EmbeddedAutomationServer` |
 
 ---
 
@@ -212,8 +217,45 @@ dotnet .\ExpenseApp.Cli\bin\Release\net10.0\masrofi-cli.dll expense.create --sco
 
 ---
 
-## 8. القيود المعروفة
-1. **إعدادات التطبيق (`Preferences`):** لا يستطيع خادم MCP أو أداة CLI قراءة `Microsoft.Maui.Storage.Preferences` مباشرةً؛ في حال عدم وجود ملف جسر `automation-settings.json`، يعيد `app.settings` رمز `settings_unavailable` ويمكن تمرير الميزانية يدوياً في `summary.month` عند الحاجة.
-2. **منصة Android:** لا يعمل خادم MCP أو CLI كخدمة خلفية داخل Android، ويبقى سلوك خلفية Android و`android:allowBackup="false"` دون تغيير.
-3. **حذف التصنيفات:** يمنع النظام حذف أي تصنيف مرتبط بمصروفات التزاماً بقيد `ON DELETE RESTRICT` و`CategoryLogic.TryDeleteCategory`.
-4. **بثّات متزامنة:** يستخدم المحرك قفل ملف محلي + `busy_timeout`؛ إذا كانت قاعدة البيانات محجوزة لفترة أطول من المهلة تعود نتيجة `concurrency_busy` بأمان.
+## 8. الخادم الموحد HTTP / OpenAPI / MCP Streamable HTTP (`ExpenseApp.Api` وداخل التطبيق)
+
+### داخل التطبيق (Windows وAndroid)
+1. افتح صفحة **الإعدادات** → قسم **الأتمتة والذكاء الاصطناعي (MCP / API)**.
+2. فعّل **تفعيل الخادم المحلي** (معطّل افتراضياً).
+3. اختر مستوى الصلاحية: `ReadOnly` (الافتراضي) أو `ReadWrite` أو `Destructive`.
+4. فعّل **السماح عبر شبكة Wi-Fi (LAN)** فقط إذا أردت الاتصال من جهاز آخر على نفس الشبكة (الافتراضي `127.0.0.1`).
+5. اضغط **حفظ وتطبيق**، ثم انسخ الرابط (`/mcp`) ومفتاح API (`Authorization: Bearer <key>` أو `X-Api-Key: <key>`).
+
+> **ملاحظة Android:** يتوقف الخادم تلقائياً عند انتقال التطبيق إلى الخلفية (`OnSleep`) ويعود للعمل عند فتحه (`OnResume`) دون تغيير سلوك خلفية Android أو `android:allowBackup="false"`.
+
+### تشغيل `ExpenseApp.Api` بشكل مستقل (Windows / Linux / Docker)
+```powershell
+# توليد مفتاح API عشوائي آمن
+dotnet .\ExpenseApp.Api\bin\Release\net10.0\ExpenseApp.Api.dll --generate-key
+
+# تشغيل بمفاتيح منفصلة لكل صلاحية (موصى به)
+$env:MASROFI_API_KEY_READONLY = "msk_..."
+$env:MASROFI_API_KEY_READWRITE = "msk_..."
+$env:MASROFI_API_KEY_DESTRUCTIVE = "msk_..."
+dotnet .\ExpenseApp.Api\bin\Release\net10.0\ExpenseApp.Api.dll --port 5177
+```
+
+### نقاط النهاية الرئيسية
+- `GET /health` — فحص حياة الخادم (دون مصادقة، ودون كشف مسارات).
+- `GET /openapi.json` — مواصفات **OpenAPI 3.0.3** (جاهزة للاستيراد في ChatGPT Custom Actions وGemini وPostman).
+- `POST /mcp` — نقطة **MCP Streamable HTTP** (JSON-RPC 2.0، تدعم `Authorization: Bearer` أو `X-Api-Key`).
+- `GET /api/v1/categories`, `POST /api/v1/categories`, `PUT /api/v1/categories/{id}`, `DELETE /api/v1/categories/{id}?confirm=true`
+- `GET /api/v1/expenses/day/{date}`, `GET /api/v1/expenses/search`, `GET /api/v1/expenses/{id}`
+- `POST /api/v1/expenses` (يدعم ترويسة `Idempotency-Key`), `PUT /api/v1/expenses/{id}`, `DELETE /api/v1/expenses/{id}?confirm=true`
+- `GET /api/v1/summaries/day|month|year|compare|years`
+- `POST /api/v1/backups`, `POST /api/v1/backups/restore` (يتطلب `confirm: true`)
+- `POST /api/v1/commands/{commandName}` — تنفيذ أي أمر مسجل مباشرةً.
+
+---
+
+## 9. القيود المعروفة
+1. **Android في الخلفية:** يعمل الخادم المدمج على Android أثناء فتح التطبيق فقط (أو استخدم `ExpenseApp.Api` على جهاز دائم التشغيل/VPN مثل Tailscale إذا أردت وصولاً 24/7).
+2. **عملاء الويب السحابيون:** مواقع المتصفح السحابية (مثل ChatGPT/Claude Web) تحتاج رابط **HTTPS** عام للوصول (مثل Cloudflare Tunnel أو Tailscale Funnel فوق `ExpenseApp.Api`). لا تعرض الخادم للإنترنت بدون HTTPS ومفاتيح API قوية.
+3. **إعدادات التطبيق (`Preferences`):** يقوم التطبيق بتصدير `automation-settings.json` تلقائياً عند الإقلاع وحفظ الإعدادات ليقرأه `ExpenseApp.Mcp` و`masrofi-cli` و`ExpenseApp.Api`.
+4. **حذف التصنيفات:** يمنع النظام حذف أي تصنيف مرتبط بمصروفات التزاماً بقيد `ON DELETE RESTRICT` و`CategoryLogic.TryDeleteCategory`.
+5. **طلبات متزامنة:** يستخدم المحرك قفل ملف محلي + `busy_timeout` + محدد معدل طلبات (`120` طلب/دقيقة افتراضياً لكل عنوان IP).

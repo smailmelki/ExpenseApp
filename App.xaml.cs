@@ -30,6 +30,8 @@ namespace ExpenseApp
             if (StartupState.DatabaseError == null)
             {
                 _ = ReminderScheduler.SyncReminderAsync();
+                LocalAutomationBridge.ExportSettingsSnapshot();
+                LocalAutomationBridge.StartIfEnabled();
             }
         }
 
@@ -39,7 +41,15 @@ namespace ExpenseApp
             if (StartupState.DatabaseError == null)
             {
                 _ = ReminderScheduler.SyncReminderAsync();
+                LocalAutomationBridge.ExportSettingsSnapshot();
+                LocalAutomationBridge.StartIfEnabled();
             }
+        }
+
+        protected override void OnSleep()
+        {
+            base.OnSleep();
+            _ = LocalAutomationBridge.StopAsync();
         }
     }
 }

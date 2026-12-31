@@ -41,7 +41,27 @@ public partial class HomePage : ContentPage
         _dateCulture = CultureManeger.GetDateCulture();
         lblname.Text = Tools.Name;
         OnPropertyChanged(nameof(CurrentDate));
+        LocalAutomationBridge.DataChanged -= OnExternalDataChanged;
+        LocalAutomationBridge.DataChanged += OnExternalDataChanged;
         GetData();
+    }
+
+    protected override void OnDisappearing()
+    {
+        LocalAutomationBridge.DataChanged -= OnExternalDataChanged;
+        base.OnDisappearing();
+    }
+
+    private void OnExternalDataChanged()
+    {
+        try
+        {
+            GetData();
+        }
+        catch (Exception ex)
+        {
+            System.Diagnostics.Debug.WriteLine($"External refresh failed: {ex.Message}");
+        }
     }
 
     void GetData()

@@ -2,6 +2,7 @@
 using System.Globalization;
 using CommunityToolkit.Maui.Alerts;
 using CommunityToolkit.Maui.Core;
+using ExpenseApp.Automation;
 using ExpenseApp.Classes;
 using ExpenseApp.ItemsView;
 using ExpenseApp.Models;
@@ -64,6 +65,7 @@ public partial class SettingPage : ContentPage
             btn12.BackgroundColor = NotifyTime == btn12.tag ? Colors.White : Colors.Gray;
 
             UpdateNotifyControlsState();
+            SetupAiBridgeSection();
         }
         catch (Exception ex)
         {
@@ -126,6 +128,7 @@ public partial class SettingPage : ContentPage
                 Application.Current.UserAppTheme = AppTheme.Light;
         }
         Tools.SaveMode();
+        LocalAutomationBridge.ExportSettingsSnapshot();
     }
     /// <summary>
     /// حفظ اسم المستخدم
@@ -136,6 +139,7 @@ public partial class SettingPage : ContentPage
     {
         Tools.Name = txtName.Text;
         Tools.SaveName();
+        LocalAutomationBridge.ExportSettingsSnapshot();
         await Toast.Make(AppResource.msg_Saved, ToastDuration.Short, 14).Show();
     }
     /// <summary>
@@ -159,6 +163,7 @@ public partial class SettingPage : ContentPage
             lblCaruncy2.Text = Tools.currency;
         }
         Tools.SaveAmount();
+        LocalAutomationBridge.ExportSettingsSnapshot();
         await Toast.Make(AppResource.msg_Saved, ToastDuration.Short, 14).Show();
     }
 
@@ -283,6 +288,7 @@ public partial class SettingPage : ContentPage
         btnEn.BackgroundColor = Colors.Transparent;
         Tools.Long = "ar";
         Tools.SaveLong();
+        LocalAutomationBridge.ExportSettingsSnapshot();
         CultureManeger.ChangeLanguage(Tools.Long);
     }
 
@@ -297,6 +303,7 @@ public partial class SettingPage : ContentPage
         btnAr.BackgroundColor = Colors.Transparent;
         Tools.Long = "en";
         Tools.SaveLong();
+        LocalAutomationBridge.ExportSettingsSnapshot();
         CultureManeger.ChangeLanguage(Tools.Long);
     }   
 
@@ -508,6 +515,113 @@ public partial class SettingPage : ContentPage
         {
             await DisplayAlertAsync(AppResource.msg_ErrorTitle, AppResource.msg_NotifyError, AppResource.msg_Ok);
         }
+    }
+
+    #endregion
+
+    #region AI Automation Bridge
+
+    private void SetupAiBridgeSection()
+    {
+        bool ar = string.Equals(Tools.Long, "ar", StringComparison.OrdinalIgnoreCase);
+
+        lblAiTitle.Text = ar ? "الأتمتة والذكاء الاصطناعي (MCP / API)" : "AI Automation (MCP / API)";
+        lblAiSubtitle.Text = ar
+            ? "يتيح لأي عميل ذكاء اصطناعي الاتصال بالتطبيق أثناء فتحه عبر HTTP/MCP محمي بمفتاح API."
+            : "Allows any AI client to connect while the app is open via API-key protected HTTP/MCP.";
+        lblAiEnable.Text = ar ? "تفعيل الخادم المحلي" : "Enable local server";
+        lblAiLan.Text = ar ? "السماح عبر شبكة Wi-Fi (LAN)" : "Allow LAN (Wi-Fi) access";
+        lblAiScope.Text = ar ? "مستوى الصلاحية" : "Permission scope";
+        lblAiPort.Text = ar ? "المنفذ (Port)" : "Port";
+        btnAiCopyUrl.Text = ar ? "نسخ الرابط" : "Copy URL";
+        btnAiCopyKey.Text = ar ? "نسخ المفتاح" : "Copy Key";
+        btnAiRegenKey.Text = ar ? "مفتاح جديد" : "New Key";
+        btnAiApply.Text = ar ? "حفظ وتطبيق" : "Save & Apply";
+
+        AiScopePicker.ItemsSource = new List<string> { "ReadOnly", "ReadWrite", "Destructive" };
+        AiScopePicker.SelectedItem = LocalAutomationBridge.Scope.ToString();
+        SwAiBridge.IsToggled = LocalAutomationBridge.IsEnabled;
+        SwAiAllowLan.IsToggled = LocalAutomationBridge.AllowLan;
+        txtAiPort.Text = LocalAutomationBridge.Port.ToString();
+
+        RefreshAiBridgeStatus();
+    }
+
+    private void RefreshAiBridgeStatus()
+    {
+        bool ar = string.Equals(Tools.Long, "ar", StringComparison.OrdinalIgnoreCase);
+        bool running = LocalAutomationBridge.IsRunning;
+
+        if (running)
+        {
+            lblAiStatus.Text = ar ? $"الحالة: يعمل ({LocalAutomationBridge.Scope})" : $"Status: Running ({LocalAutomationBridge.Scope})";
+            lblAiStatus.TextColor = Colors.SeaGreen;
+        }
+        else if (!string.IsNullOrWhiteSpace(LocalAutomationBridge.LastError))
+        {
+            lblAiStatus.Text = ar ? $"الحالة: خطأ — {LocalAutomationBridge.LastError}" : $"Status: Error — {LocalAutomationBridge.LastError}";
+            lblAiStatus.TextColor = Colors.OrangeRed;
+        }
+        else
+        {
+            lblAiStatus.Text = ar ? "الحالة: متوقف" : "Status: Stopped";
+            lblAiStatus.TextColor = Colors.Gray;
+        }
+
+        string baseUrl = LocalAutomationBridge.GetEndpointBaseUrl();
+        lblAiEndpoint.Text = $"{baseUrl}/mcp  |  {baseUrl}/openapi.json";
+        lblAiApiKey.Text = (ar ? "مفتاح API: " : "API Key: ") + LocalAutomationBridge.GetMaskedApiKey();
+    }
+
+    private async void btnAiApply_Clicked(object sender, EventArgs e)
+    {
+        bool ar = string.Equals(Tools.Long, "ar", StringComparison.OrdinalIgnoreCase);
+        if (!int.TryParse(txtAiPort.Text?.Trim(), out int port) || port < 1024 || port > 65535)
+        {
+            await DisplayAlertAsync(
+                AppResource.msg_ErrorTitle,
+                ar ? "يرجى إدخال منفذ صحيح بين 1024 و65535." : "Please enter a valid port between 1024 and 65535.",
+                AppResource.msg_Ok);
+            return;
+        }
+
+        if (AiScopePicker.SelectedItem is string scopeRaw &&
+            PermissionManager.TryParseScope(scopeRaw, out var parsedScope))
+        {
+            LocalAutomationBridge.Scope = parsedScope;
+        }
+
+        LocalAutomationBridge.Port = port;
+        LocalAutomationBridge.AllowLan = SwAiAllowLan.IsToggled;
+        LocalAutomationBridge.IsEnabled = SwAiBridge.IsToggled;
+        LocalAutomationBridge.ExportSettingsSnapshot();
+
+        await LocalAutomationBridge.RestartAsync();
+        RefreshAiBridgeStatus();
+
+        await Toast.Make(AppResource.msg_Saved, ToastDuration.Short, 14).Show();
+    }
+
+    private async void btnAiCopyUrl_Clicked(object sender, EventArgs e)
+    {
+        string url = $"{LocalAutomationBridge.GetEndpointBaseUrl()}/mcp";
+        await Clipboard.Default.SetTextAsync(url);
+        await Toast.Make(AppResource.msg_Saved, ToastDuration.Short, 14).Show();
+    }
+
+    private async void btnAiCopyKey_Clicked(object sender, EventArgs e)
+    {
+        await Clipboard.Default.SetTextAsync(LocalAutomationBridge.GetOrCreateApiKey());
+        await Toast.Make(AppResource.msg_Saved, ToastDuration.Short, 14).Show();
+    }
+
+    private async void btnAiRegenKey_Clicked(object sender, EventArgs e)
+    {
+        LocalAutomationBridge.RegenerateApiKey();
+        if (LocalAutomationBridge.IsEnabled)
+            await LocalAutomationBridge.RestartAsync();
+        RefreshAiBridgeStatus();
+        await Toast.Make(AppResource.msg_Saved, ToastDuration.Short, 14).Show();
     }
 
     #endregion

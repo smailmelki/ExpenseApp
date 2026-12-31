@@ -17,6 +17,7 @@
     <ProjectReference Include="..\ExpenseApp.Automation\ExpenseApp.Automation.csproj" />
     <ProjectReference Include="..\ExpenseApp.Mcp\ExpenseApp.Mcp.csproj" />
     <ProjectReference Include="..\ExpenseApp.Cli\ExpenseApp.Cli.csproj" />
+    <ProjectReference Include="..\ExpenseApp.Api\ExpenseApp.Api.csproj" />
   </ItemGroup>
 
 </Project>

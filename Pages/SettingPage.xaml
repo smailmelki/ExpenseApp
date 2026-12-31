@@ -149,6 +149,40 @@
                      Padding="15"
                      Margin="10">
                 <VerticalStackLayout Spacing="8">
+                    <Label x:Name="lblAiTitle" FontSize="Body" FontAttributes="Bold" HorizontalOptions="Center"/>
+                    <Label x:Name="lblAiSubtitle" FontSize="Small" Opacity="0.85" LineBreakMode="WordWrap" HorizontalTextAlignment="Center"/>
+
+                    <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto,Auto" RowSpacing="8" ColumnSpacing="8">
+                        <Label x:Name="lblAiEnable" Grid.Row="0" Grid.Column="0" VerticalTextAlignment="Center" FontSize="Body"/>
+                        <Switch x:Name="SwAiBridge" Grid.Row="0" Grid.Column="1" HorizontalOptions="End"/>
+
+                        <Label x:Name="lblAiLan" Grid.Row="1" Grid.Column="0" VerticalTextAlignment="Center" FontSize="Body"/>
+                        <Switch x:Name="SwAiAllowLan" Grid.Row="1" Grid.Column="1" HorizontalOptions="End"/>
+
+                        <Label x:Name="lblAiScope" Grid.Row="2" Grid.Column="0" VerticalTextAlignment="Center" FontSize="Body"/>
+                        <Picker x:Name="AiScopePicker" Grid.Row="2" Grid.Column="1" WidthRequest="140" HorizontalTextAlignment="Center"/>
+
+                        <Label x:Name="lblAiPort" Grid.Row="3" Grid.Column="0" VerticalTextAlignment="Center" FontSize="Body"/>
+                        <Entry x:Name="txtAiPort" Grid.Row="3" Grid.Column="1" WidthRequest="100" Keyboard="Numeric" HorizontalTextAlignment="Center"/>
+                    </Grid>
+
+                    <Label x:Name="lblAiStatus" FontSize="Small" HorizontalTextAlignment="Center" LineBreakMode="WordWrap"/>
+                    <Label x:Name="lblAiEndpoint" FontSize="Small" HorizontalTextAlignment="Center" LineBreakMode="CharacterWrap" Opacity="0.9"/>
+                    <Label x:Name="lblAiApiKey" FontSize="Small" HorizontalTextAlignment="Center" LineBreakMode="CharacterWrap" Opacity="0.9"/>
+
+                    <HorizontalStackLayout HorizontalOptions="Center" Spacing="8">
+                        <Button x:Name="btnAiCopyUrl" Clicked="btnAiCopyUrl_Clicked" CornerRadius="16" FontSize="Small" Padding="12,6"/>
+                        <Button x:Name="btnAiCopyKey" Clicked="btnAiCopyKey_Clicked" CornerRadius="16" FontSize="Small" Padding="12,6"/>
+                        <Button x:Name="btnAiRegenKey" Clicked="btnAiRegenKey_Clicked" CornerRadius="16" FontSize="Small" Padding="12,6"/>
+                    </HorizontalStackLayout>
+
+                    <Button x:Name="btnAiApply" Clicked="btnAiApply_Clicked" WidthRequest="170" HorizontalOptions="Center" CornerRadius="20" FontSize="Default"/>
+                </VerticalStackLayout>
+            </Border>
+            <Border StrokeShape="RoundRectangle 20,20,20,20"
+                     Padding="15"
+                     Margin="10">
+                <VerticalStackLayout Spacing="8">
                     <Button x:Name="btnUpdate"
                             Text="{x:Static lang:AppResource.lblAppUpdate}"
                             ImageSource="update_icon.png"

@@ -75,6 +75,27 @@
 	  <Compile Remove="ExpenseApp.Automation.Tests\**" />
 	  <EmbeddedResource Remove="ExpenseApp.Automation.Tests\**" />
 	  <None Remove="ExpenseApp.Automation.Tests\**" />
+	  <Compile Remove="ExpenseApp.Api\**" />
+	  <EmbeddedResource Remove="ExpenseApp.Api\**" />
+	  <None Remove="ExpenseApp.Api\**" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <Compile Include="ExpenseApp.Automation\AutomationEngine.cs" Link="Automation\AutomationEngine.cs" />
+	  <Compile Include="ExpenseApp.Automation\AutomationOptions.cs" Link="Automation\AutomationOptions.cs" />
+	  <Compile Include="ExpenseApp.Automation\AutomationStore.cs" Link="Automation\AutomationStore.cs" />
+	  <Compile Include="ExpenseApp.Automation\CommandRegistry.cs" Link="Automation\CommandRegistry.cs" />
+	  <Compile Include="ExpenseApp.Automation\CommandValidator.cs" Link="Automation\CommandValidator.cs" />
+	  <Compile Include="ExpenseApp.Automation\DatabaseAccessCoordinator.cs" Link="Automation\DatabaseAccessCoordinator.cs" />
+	  <Compile Include="ExpenseApp.Automation\ErrorSanitizer.cs" Link="Automation\ErrorSanitizer.cs" />
+	  <Compile Include="ExpenseApp.Automation\ExecutionResult.cs" Link="Automation\ExecutionResult.cs" />
+	  <Compile Include="ExpenseApp.Automation\PermissionManager.cs" Link="Automation\PermissionManager.cs" />
+	  <Compile Include="ExpenseApp.Automation\SettingsBridgeReader.cs" Link="Automation\SettingsBridgeReader.cs" />
+	  <Compile Include="ExpenseApp.Automation\Mcp\McpServer.cs" Link="Automation\Mcp\McpServer.cs" />
+	  <Compile Include="ExpenseApp.Automation\Mcp\McpToolCatalog.cs" Link="Automation\Mcp\McpToolCatalog.cs" />
+	  <Compile Include="ExpenseApp.Automation\Http\ApiSecurity.cs" Link="Automation\Http\ApiSecurity.cs" />
+	  <Compile Include="ExpenseApp.Automation\Http\EmbeddedAutomationServer.cs" Link="Automation\Http\EmbeddedAutomationServer.cs" />
+	  <Compile Include="ExpenseApp.Automation\Http\OpenApiSpecBuilder.cs" Link="Automation\Http\OpenApiSpecBuilder.cs" />
 	</ItemGroup>
 
 	<ItemGroup>
