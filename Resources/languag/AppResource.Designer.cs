@@ -1032,5 +1032,123 @@ namespace ExpenseApp.Resources.languag {
                 return ResourceManager.GetString("msg_InvalidDateRange", resourceCulture);
             }
         }
+
+        internal static string lblNotifyWindow
+        {
+            get
+            {
+                return ResourceManager.GetString("lblNotifyWindow", resourceCulture);
+            }
+        }
+
+        internal static string lblFromTime
+        {
+            get
+            {
+                return ResourceManager.GetString("lblFromTime", resourceCulture);
+            }
+        }
+
+        internal static string lblToTime
+        {
+            get
+            {
+                return ResourceManager.GetString("lblToTime", resourceCulture);
+            }
+        }
+
+        internal static string lblNotifyTimesPreview
+        {
+            get
+            {
+                return ResourceManager.GetString("lblNotifyTimesPreview", resourceCulture);
+            }
+        }
+
+        internal static string lblNotifyAllDay
+        {
+            get
+            {
+                return ResourceManager.GetString("lblNotifyAllDay", resourceCulture);
+            }
+        }
+
+        internal static string msg_InvalidNotifyWindow
+        {
+            get
+            {
+                return ResourceManager.GetString("msg_InvalidNotifyWindow", resourceCulture);
+            }
+        }
+
+        internal static string lblChartByCategory
+        {
+            get
+            {
+                return ResourceManager.GetString("lblChartByCategory", resourceCulture);
+            }
+        }
+
+        internal static string lblChartByMonth
+        {
+            get
+            {
+                return ResourceManager.GetString("lblChartByMonth", resourceCulture);
+            }
+        }
+
+        internal static string lblAppUpdate { get { return ResourceManager.GetString("lblAppUpdate", resourceCulture); } }
+        internal static string lblInstalledVersion { get { return ResourceManager.GetString("lblInstalledVersion", resourceCulture); } }
+        internal static string lblUpdateManualBadge { get { return ResourceManager.GetString("lblUpdateManualBadge", resourceCulture); } }
+        internal static string lblUpdateCheckingBadge { get { return ResourceManager.GetString("lblUpdateCheckingBadge", resourceCulture); } }
+        internal static string lblUpdateAvailableBadge { get { return ResourceManager.GetString("lblUpdateAvailableBadge", resourceCulture); } }
+        internal static string lblUpdateUpToDateBadge { get { return ResourceManager.GetString("lblUpdateUpToDateBadge", resourceCulture); } }
+        internal static string lblUpdateNoReleasesBadge { get { return ResourceManager.GetString("lblUpdateNoReleasesBadge", resourceCulture); } }
+        internal static string lblUpdateDownloadingBadge { get { return ResourceManager.GetString("lblUpdateDownloadingBadge", resourceCulture); } }
+        internal static string lblUpdateReadyBadge { get { return ResourceManager.GetString("lblUpdateReadyBadge", resourceCulture); } }
+        internal static string lblUpdateErrorBadge { get { return ResourceManager.GetString("lblUpdateErrorBadge", resourceCulture); } }
+        internal static string lblUpdateCancelledBadge { get { return ResourceManager.GetString("lblUpdateCancelledBadge", resourceCulture); } }
+        internal static string lblUpdateDescription { get { return ResourceManager.GetString("lblUpdateDescription", resourceCulture); } }
+        internal static string lblUpdateLastChecked { get { return ResourceManager.GetString("lblUpdateLastChecked", resourceCulture); } }
+        internal static string lblUpdateNeverChecked { get { return ResourceManager.GetString("lblUpdateNeverChecked", resourceCulture); } }
+        internal static string btnCheckUpdate { get { return ResourceManager.GetString("btnCheckUpdate", resourceCulture); } }
+        internal static string lblUpdateConnecting { get { return ResourceManager.GetString("lblUpdateConnecting", resourceCulture); } }
+        internal static string lblUpdatePrompt { get { return ResourceManager.GetString("lblUpdatePrompt", resourceCulture); } }
+        internal static string lblUpdateWhatsNew { get { return ResourceManager.GetString("lblUpdateWhatsNew", resourceCulture); } }
+        internal static string lblUpdateDefaultNotes { get { return ResourceManager.GetString("lblUpdateDefaultNotes", resourceCulture); } }
+        internal static string lblUpdateTagMeta { get { return ResourceManager.GetString("lblUpdateTagMeta", resourceCulture); } }
+        internal static string lblUpdateSizeMeta { get { return ResourceManager.GetString("lblUpdateSizeMeta", resourceCulture); } }
+        internal static string lblUpdateDateMeta { get { return ResourceManager.GetString("lblUpdateDateMeta", resourceCulture); } }
+        internal static string btnDownloadAndInstall { get { return ResourceManager.GetString("btnDownloadAndInstall", resourceCulture); } }
+        internal static string btnInstallNow { get { return ResourceManager.GetString("btnInstallNow", resourceCulture); } }
+        internal static string btnRetryUpdate { get { return ResourceManager.GetString("btnRetryUpdate", resourceCulture); } }
+        internal static string btnCancelDownload { get { return ResourceManager.GetString("btnCancelDownload", resourceCulture); } }
+        internal static string btnOpenReleasePage { get { return ResourceManager.GetString("btnOpenReleasePage", resourceCulture); } }
+        internal static string btnDownloadInBrowser { get { return ResourceManager.GetString("btnDownloadInBrowser", resourceCulture); } }
+        internal static string msgUpdateAvailable { get { return ResourceManager.GetString("msgUpdateAvailable", resourceCulture); } }
+        internal static string msgUpdateUpToDate { get { return ResourceManager.GetString("msgUpdateUpToDate", resourceCulture); } }
+        internal static string msgUpdateManifestNotFound { get { return ResourceManager.GetString("msgUpdateManifestNotFound", resourceCulture); } }
+        internal static string msgUpdateAppNotFound { get { return ResourceManager.GetString("msgUpdateAppNotFound", resourceCulture); } }
+        internal static string msgUpdateInvalidVersion { get { return ResourceManager.GetString("msgUpdateInvalidVersion", resourceCulture); } }
+        internal static string msgUpdateChecking { get { return ResourceManager.GetString("msgUpdateChecking", resourceCulture); } }
+        internal static string msgUpdateCancelled { get { return ResourceManager.GetString("msgUpdateCancelled", resourceCulture); } }
+        internal static string msgUpdateTimeout { get { return ResourceManager.GetString("msgUpdateTimeout", resourceCulture); } }
+        internal static string msgUpdateInvalidJson { get { return ResourceManager.GetString("msgUpdateInvalidJson", resourceCulture); } }
+        internal static string msgUpdateNetworkError { get { return ResourceManager.GetString("msgUpdateNetworkError", resourceCulture); } }
+        internal static string msgUpdateRateLimited { get { return ResourceManager.GetString("msgUpdateRateLimited", resourceCulture); } }
+        internal static string msgUpdateUnexpectedError { get { return ResourceManager.GetString("msgUpdateUnexpectedError", resourceCulture); } }
+        internal static string msgUpdatePreparingDownload { get { return ResourceManager.GetString("msgUpdatePreparingDownload", resourceCulture); } }
+        internal static string msgUpdateDownloadedBytes { get { return ResourceManager.GetString("msgUpdateDownloadedBytes", resourceCulture); } }
+        internal static string msgUpdateDownloadComplete { get { return ResourceManager.GetString("msgUpdateDownloadComplete", resourceCulture); } }
+        internal static string msgUpdateDownloadFailed { get { return ResourceManager.GetString("msgUpdateDownloadFailed", resourceCulture); } }
+        internal static string msgUpdateVerificationFailed { get { return ResourceManager.GetString("msgUpdateVerificationFailed", resourceCulture); } }
+        internal static string msgUpdateMissingChecksum { get { return ResourceManager.GetString("msgUpdateMissingChecksum", resourceCulture); } }
+        internal static string msgUpdateInstallerLaunched { get { return ResourceManager.GetString("msgUpdateInstallerLaunched", resourceCulture); } }
+        internal static string msgUpdateInstallPermissionTitle { get { return ResourceManager.GetString("msgUpdateInstallPermissionTitle", resourceCulture); } }
+        internal static string msgUpdateInstallPermissionBody { get { return ResourceManager.GetString("msgUpdateInstallPermissionBody", resourceCulture); } }
+        internal static string btnOpenSettings { get { return ResourceManager.GetString("btnOpenSettings", resourceCulture); } }
+        internal static string btnLater { get { return ResourceManager.GetString("btnLater", resourceCulture); } }
+        internal static string msgUpdateReturnAfterPermission { get { return ResourceManager.GetString("msgUpdateReturnAfterPermission", resourceCulture); } }
+        internal static string msgUpdateInstallFailed { get { return ResourceManager.GetString("msgUpdateInstallFailed", resourceCulture); } }
     }
 }

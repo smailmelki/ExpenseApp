@@ -6,7 +6,7 @@ A personal expense-tracking application built with **.NET MAUI** and **.NET 10**
 
 - **Application name:** مصروفي
 - **Android package:** `com.melkicompany.masrofi`
-- **Current project version:** `1.3.4` (version code `8`)
+- **Current project version:** `1.3.6` (version code `10`)
 - **Primary platform:** Android
 - **Additional targets:** Windows, iOS, and Mac Catalyst (subject to the required platform tooling)
 

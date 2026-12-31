@@ -19,6 +19,7 @@ public partial class SettingPage : ContentPage
     string NotifyTime = "3";
     int _tapCount;
     bool _isBusy;
+    bool _isInitializing;
     private readonly INotificationService _notificationService;
     public SettingPage(INotificationService notificationService)
 	{
@@ -33,6 +34,7 @@ public partial class SettingPage : ContentPage
     }
     private void GetDefault()
     {
+        _isInitializing = true;
         try
         {
             btnAr.BackgroundColor = Tools.Long == "ar" ? Colors.Orange : Colors.Transparent;
@@ -44,7 +46,13 @@ public partial class SettingPage : ContentPage
             SwNotify.IsToggled = Tools.Notify;
             lblCaruncy2.Text = Tools.currency;
             NotifyTime = string.IsNullOrWhiteSpace(Tools.NotifyTime) ? "3" : Tools.NotifyTime;
-            btn3.IsEnabled = btn6.IsEnabled = btn12.IsEnabled = SwNotify.IsToggled;
+            SwNotifyWindow.IsToggled = Tools.NotifyWindowEnabled;
+            tpNotifyStart.Time = ReminderScheduleLogic.TryParseTimeOfDay(Tools.NotifyStartTime, out TimeSpan start)
+                ? start
+                : new TimeSpan(8, 0, 0);
+            tpNotifyEnd.Time = ReminderScheduleLogic.TryParseTimeOfDay(Tools.NotifyEndTime, out TimeSpan end)
+                ? end
+                : new TimeSpan(22, 0, 0);
             lblVersion.Text = $"v{AppInfo.Current.VersionString} ({AppInfo.Current.BuildString})";
 
             btn3.TextColor = NotifyTime == btn3.tag ? Colors.Black : Colors.White;
@@ -55,10 +63,15 @@ public partial class SettingPage : ContentPage
             btn6.BackgroundColor = NotifyTime == btn6.tag ? Colors.White : Colors.Gray;
             btn12.BackgroundColor = NotifyTime == btn12.tag ? Colors.White : Colors.Gray;
 
+            UpdateNotifyControlsState();
         }
         catch (Exception ex)
         {
             Debug.WriteLine(ex.Message);
+        }
+        finally
+        {
+            _isInitializing = false;
         }
     }
 
@@ -77,6 +90,20 @@ public partial class SettingPage : ContentPage
         try
         {
             await Navigation.PushAsync(new CatigoryPage());
+        }
+        finally
+        {
+            _isBusy = false;
+        }
+    }
+
+    private async void btnUpdate_Clicked(object sender, EventArgs e)
+    {
+        if (_isBusy) return;
+        _isBusy = true;
+        try
+        {
+            await Navigation.PushAsync(new UpdatePage());
         }
         finally
         {
@@ -280,8 +307,73 @@ public partial class SettingPage : ContentPage
     /// <param name="e"></param>
     private void SwNotify_Toggled(object sender, ToggledEventArgs e)
     {
-        btn3.IsEnabled = btn6.IsEnabled = btn12.IsEnabled = SwNotify.IsToggled;
+        if (_isInitializing) return;
+        UpdateNotifyControlsState();
     }
+
+    private void SwNotifyWindow_Toggled(object sender, ToggledEventArgs e)
+    {
+        if (_isInitializing) return;
+        UpdateNotifyControlsState();
+    }
+
+    private void NotifyWindowTime_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e)
+    {
+        if (_isInitializing) return;
+        if (e.PropertyName == nameof(TimePicker.Time))
+            UpdateNotifyPreview();
+    }
+
+    private void UpdateNotifyControlsState()
+    {
+        bool notifyEnabled = SwNotify.IsToggled;
+        bool windowEnabled = notifyEnabled && SwNotifyWindow.IsToggled;
+
+        btn3.IsEnabled = btn6.IsEnabled = btn12.IsEnabled = notifyEnabled;
+        SwNotifyWindow.IsEnabled = notifyEnabled;
+        tpNotifyStart.IsEnabled = windowEnabled;
+        tpNotifyEnd.IsEnabled = windowEnabled;
+        UpdateNotifyPreview();
+    }
+
+    private void UpdateNotifyPreview()
+    {
+        if (!SwNotify.IsToggled)
+        {
+            lblNotifyPreview.IsVisible = false;
+            lblNotifyPreview.Text = string.Empty;
+            return;
+        }
+
+        lblNotifyPreview.IsVisible = true;
+
+        if (!SwNotifyWindow.IsToggled)
+        {
+            lblNotifyPreview.Text = AppResource.lblNotifyAllDay;
+            return;
+        }
+
+        if (!ReminderScheduleLogic.TryParseIntervalHours(NotifyTime, out double hours))
+        {
+            lblNotifyPreview.Text = string.Empty;
+            return;
+        }
+
+        TimeSpan start = tpNotifyStart.Time ?? new TimeSpan(8, 0, 0);
+        TimeSpan end = tpNotifyEnd.Time ?? new TimeSpan(22, 0, 0);
+
+        if (!ReminderScheduleLogic.IsValidWindow(start, end))
+        {
+            lblNotifyPreview.Text = AppResource.msg_InvalidNotifyWindow;
+            return;
+        }
+
+        var slots = ReminderScheduleLogic.BuildDailySlots(hours, start, end);
+        string separator = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? "، " : ", ";
+        string formatted = string.Join(separator, slots.Select(s => ReminderScheduleLogic.FormatTimeOfDay(s.TimeOfDay)));
+        lblNotifyPreview.Text = string.Format(AppResource.lblNotifyTimesPreview, formatted);
+    }
+
     /// <summary>
     /// تحديد وقت الاشعارات
     /// </summary>
@@ -305,6 +397,7 @@ public partial class SettingPage : ContentPage
             btn.BackgroundColor = Color.FromArgb("#FFFFFF");
             btn.TextColor = Colors.Black;
             NotifyTime = btn.tag;
+            UpdateNotifyPreview();
         }
     }
     /// <summary>
@@ -321,9 +414,25 @@ public partial class SettingPage : ContentPage
             return;
         }
 
+        bool windowEnabled = SwNotifyWindow.IsToggled;
+        TimeSpan startTime = tpNotifyStart.Time ?? new TimeSpan(8, 0, 0);
+        TimeSpan endTime = tpNotifyEnd.Time ?? new TimeSpan(22, 0, 0);
+
+        if (SwNotify.IsToggled && windowEnabled && !ReminderScheduleLogic.IsValidWindow(startTime, endTime))
+        {
+            await DisplayAlertAsync(AppResource.msg_ErrorTitle, AppResource.msg_InvalidNotifyWindow, AppResource.msg_Ok);
+            return;
+        }
+
+        string startText = ReminderScheduleLogic.FormatTimeOfDay(startTime);
+        string endText = ReminderScheduleLogic.FormatTimeOfDay(endTime);
+
         // حفظ الإعدادات
         Tools.Notify = SwNotify.IsToggled;
         Tools.NotifyTime = NotifyTime;
+        Tools.NotifyWindowEnabled = windowEnabled;
+        Tools.NotifyStartTime = startText;
+        Tools.NotifyEndTime = endText;
         Tools.SaveNotify();
 
 #if ANDROID
@@ -334,6 +443,9 @@ public partial class SettingPage : ContentPage
             _notificationService,
             SwNotify.IsToggled,
             NotifyTime,
+            windowEnabled,
+            startText,
+            endText,
             onAlert: (title, msg) =>
             {
                 alertTitle = title;

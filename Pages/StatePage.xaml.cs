@@ -11,19 +11,32 @@ namespace ExpenseApp.Pages;
 
 public partial class StatePage : ContentPage
 {
+    private enum YearlyChartMode
+    {
+        Categories,
+        Months
+    }
+
     public ObservableCollection<TreeItem> Items { get; set; } = new ObservableCollection<TreeItem>();
     private CultureInfo _culture = CultureManeger.GetCultureInfo(Tools.MyCultureInfo);
     private CultureInfo _dateCulture = CultureManeger.GetDateCulture();
+    private bool _isRightToLeft;
     private bool _isBusy;
     private bool _isInitializingPicker;
     private bool _isSearchActive;
+    private YearlyChartMode _chartMode = YearlyChartMode.Categories;
+    private List<catTree> _yearlyCategoryBars = [];
+    private List<catTree> _yearlyMonthBars = [];
+    private double _lastChartViewportWidth;
 
     public StatePage()
     {
         InitializeComponent();
-        FlowDirection = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft
+        _isRightToLeft = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft;
+        FlowDirection = _isRightToLeft
             ? FlowDirection.RightToLeft
             : FlowDirection.LeftToRight;
+        UpdateChartModeButtons();
         ResetDatePickers();
     }
 
@@ -90,6 +103,30 @@ public partial class StatePage : ContentPage
         decimal yearTotal = detailItems.Sum(d => d.Amount);
         lblYear.Text = yearTotal.ToString("C", _culture);
 
+        _yearlyCategoryBars = ExpenseSummaryLogic
+            .BuildYearlyCategoryTotals(detailItems, categoryDict, AppResource.lblUnknownCategory)
+            .Select(c => new catTree
+            {
+                Title = c.Title,
+                color = c.Color,
+                Cost = c.Total,
+                Amount = c.Total.ToString("C", _culture)
+            })
+            .ToList();
+
+        _yearlyMonthBars = ExpenseSummaryLogic
+            .BuildYearlyMonthTotals(detailItems, year)
+            .Select(m => new catTree
+            {
+                Title = new DateTime(year, m.Month, 1).ToString("MMM", _dateCulture),
+                color = "#FFA500",
+                Cost = m.Total,
+                Amount = m.Total.ToString("C", _culture)
+            })
+            .ToList();
+
+        UpdateYearlyChart();
+
         var data = detailItems
             .GroupBy(d => new { d.Date.Year, d.Date.Month })
             .OrderByDescending(g => g.Key.Month)
@@ -125,6 +162,85 @@ public partial class StatePage : ContentPage
             }).ToList();
 
         CollectionItemView.ItemsSource = data;
+    }
+
+    private void UpdateChartModeButtons()
+    {
+        bool categoriesActive = _chartMode == YearlyChartMode.Categories;
+        btnChartCategories.BackgroundColor = categoriesActive ? Colors.Orange : Color.FromArgb("#6B7280");
+        btnChartCategories.TextColor = Colors.White;
+        btnChartMonths.BackgroundColor = categoriesActive ? Color.FromArgb("#6B7280") : Colors.Orange;
+        btnChartMonths.TextColor = Colors.White;
+    }
+
+    private void UpdateYearlyChart()
+    {
+        var data = _chartMode == YearlyChartMode.Categories
+            ? _yearlyCategoryBars
+            : _yearlyMonthBars;
+
+        bool hasData = data.Any(d => d.Cost > 0m);
+        svYearlyChart.IsVisible = hasData;
+        lblYearlyChartEmpty.IsVisible = !hasData;
+
+        if (!hasData)
+        {
+            gvYearlyChart.Drawable = null;
+            return;
+        }
+
+        double viewportWidth = svYearlyChart.Width > 0 ? svYearlyChart.Width : 300;
+        _lastChartViewportWidth = viewportWidth;
+        float minSlotWidth = _chartMode == YearlyChartMode.Months ? 48f : 56f;
+        double chartWidth = ChartLayoutHelper.CalculateChartWidth((float)viewportWidth, data.Count, minSlotWidth);
+
+        gvYearlyChart.WidthRequest = chartWidth;
+        gvYearlyChart.Drawable = new ChartBareClass(data, _isRightToLeft);
+        gvYearlyChart.Invalidate();
+
+        if (_isRightToLeft && chartWidth > viewportWidth)
+        {
+            Dispatcher.Dispatch(async () =>
+            {
+                try
+                {
+                    await svYearlyChart.ScrollToAsync(gvYearlyChart, ScrollToPosition.End, animated: false);
+                }
+                catch
+                {
+                    // تجاهل إلغاء التمرير إذا تغيّرت الصفحة
+                }
+            });
+        }
+    }
+
+    private void btnChartCategories_Clicked(object sender, EventArgs e)
+    {
+        if (_chartMode == YearlyChartMode.Categories)
+            return;
+
+        _chartMode = YearlyChartMode.Categories;
+        UpdateChartModeButtons();
+        UpdateYearlyChart();
+    }
+
+    private void btnChartMonths_Clicked(object sender, EventArgs e)
+    {
+        if (_chartMode == YearlyChartMode.Months)
+            return;
+
+        _chartMode = YearlyChartMode.Months;
+        UpdateChartModeButtons();
+        UpdateYearlyChart();
+    }
+
+    private void svYearlyChart_SizeChanged(object sender, EventArgs e)
+    {
+        if (svYearlyChart.Width <= 0)
+            return;
+
+        if (Math.Abs(svYearlyChart.Width - _lastChartViewportWidth) > 1)
+            UpdateYearlyChart();
     }
 
     private void pkrYear_SelectedIndexChanged(object sender, EventArgs e)

@@ -6,7 +6,7 @@
              xmlns:local="clr-namespace:ExpenseApp.Pages"
              x:Class="ExpenseApp.Pages.StatePage"
              Title="{x:Static lang:AppResource.statisticTitle}">
-    <Grid RowDefinitions="Auto,Auto,Auto,*" Padding="14" RowSpacing="10">
+    <Grid RowDefinitions="Auto,Auto,Auto,Auto,*" Padding="14" RowSpacing="10">
         <HorizontalStackLayout Grid.Row="0" HorizontalOptions="Center" Spacing="8">
             <Label Text="{x:Static lang:AppResource.lblStatisYearly}" FontSize="20" FontAttributes="Bold" VerticalOptions="Center" />
             <Picker x:Name="pkrYear" FontSize="20" FontAttributes="Bold" SelectedIndexChanged="pkrYear_SelectedIndexChanged"/>
@@ -17,6 +17,59 @@
         </HorizontalStackLayout>
 
         <Border Grid.Row="2"
+                StrokeShape="RoundRectangle 12"
+                StrokeThickness="0.5"
+                Stroke="{AppThemeBinding Light={StaticResource Gray300}, Dark={StaticResource Gray600}}"
+                BackgroundColor="{AppThemeBinding Light={StaticResource White}, Dark={StaticResource Gray900}}"
+                Padding="10,8">
+            <VerticalStackLayout Spacing="6">
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+                    <Button Grid.Column="0"
+                            x:Name="btnChartCategories"
+                            Text="{x:Static lang:AppResource.lblChartByCategory}"
+                            Clicked="btnChartCategories_Clicked"
+                            MinimumHeightRequest="32"
+                            HeightRequest="32"
+                            CornerRadius="16"
+                            Padding="8,0"
+                            FontSize="13"/>
+                    <Button Grid.Column="1"
+                            x:Name="btnChartMonths"
+                            Text="{x:Static lang:AppResource.lblChartByMonth}"
+                            Clicked="btnChartMonths_Clicked"
+                            MinimumHeightRequest="32"
+                            HeightRequest="32"
+                            CornerRadius="16"
+                            Padding="8,0"
+                            FontSize="13"/>
+                </Grid>
+
+                <ScrollView x:Name="svYearlyChart"
+                            Orientation="Horizontal"
+                            HorizontalScrollBarVisibility="Never"
+                            FlowDirection="LeftToRight"
+                            HeightRequest="150"
+                            SizeChanged="svYearlyChart_SizeChanged">
+                    <!-- منع Android PlatformGraphicsView من عكس لوحة الرسم أفقياً عند وراثة RightToLeft؛
+                         يتكفل ChartBareClass بترتيب الأعمدة حسب اتجاه اللغة. -->
+                    <GraphicsView x:Name="gvYearlyChart"
+                                  FlowDirection="LeftToRight"
+                                  HeightRequest="150"
+                                  HorizontalOptions="Start"/>
+                </ScrollView>
+
+                <Label x:Name="lblYearlyChartEmpty"
+                       Text="{x:Static lang:AppResource.lblNoItems}"
+                       IsVisible="False"
+                       HorizontalOptions="Center"
+                       VerticalOptions="Center"
+                       HeightRequest="60"
+                       FontSize="13"
+                       Opacity="0.7"/>
+            </VerticalStackLayout>
+        </Border>
+
+        <Border Grid.Row="3"
                 StrokeShape="RoundRectangle 12"
                 StrokeThickness="0.5"
                 Stroke="{AppThemeBinding Light={StaticResource Gray300}, Dark={StaticResource Gray600}}"
@@ -77,7 +130,7 @@
             </toolkit:Expander>
         </Border>
 
-        <Grid Grid.Row="3" x:Name="SearchResultsContainer" RowDefinitions="Auto,*" RowSpacing="8" IsVisible="False">
+        <Grid Grid.Row="4" x:Name="SearchResultsContainer" RowDefinitions="Auto,*" RowSpacing="8" IsVisible="False">
             <Border Grid.Row="0"
                     StrokeShape="RoundRectangle 12"
                     StrokeThickness="0.5"
@@ -135,7 +188,7 @@
             </CollectionView>
         </Grid>
 
-        <CollectionView Grid.Row="3" x:Name="CollectionItemView" EmptyView="{x:Static lang:AppResource.EmptyCollection}">
+        <CollectionView Grid.Row="4" x:Name="CollectionItemView" EmptyView="{x:Static lang:AppResource.EmptyCollection}">
             <CollectionView.ItemsLayout>
                 <LinearItemsLayout Orientation="Vertical" ItemSpacing="8"/>
             </CollectionView.ItemsLayout>

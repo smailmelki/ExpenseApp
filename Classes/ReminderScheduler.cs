@@ -37,18 +37,32 @@ public static class ReminderScheduler
             var action = ReminderScheduleLogic.Evaluate(
                 isEnabled: Tools.Notify,
                 notifyTime: Tools.NotifyTime,
+                windowEnabled: Tools.NotifyWindowEnabled,
+                startTimeText: Tools.NotifyStartTime,
+                endTimeText: Tools.NotifyEndTime,
                 hasPermission: hasPermission,
                 pendingNotificationIds: pendingIds,
+                currentSignature: Tools.NotifyScheduleSignature,
                 forceReschedule: false,
-                out double hours);
+                out double hours,
+                out var slots,
+                out string expectedSignature);
 
             if (action == ReminderScheduleAction.Cancel)
             {
-                service.Cancel(ReminderScheduleLogic.ReminderNotificationId);
+                await CancelReminderNotificationsAsync(service, pendingIds);
+                Tools.SaveNotifyScheduleSignature(string.Empty);
             }
             else if (action == ReminderScheduleAction.Schedule)
             {
-                await ScheduleInternalAsync(service, hours, TimeSpan.FromHours(hours));
+                await ScheduleInternalAsync(
+                    service,
+                    windowEnabled: Tools.NotifyWindowEnabled,
+                    hours: hours,
+                    slots: slots,
+                    expectedSignature: expectedSignature,
+                    pendingIds: pendingIds,
+                    initialIntervalDelay: TimeSpan.FromHours(hours));
             }
         }
         catch (Exception ex)
@@ -65,12 +79,15 @@ public static class ReminderScheduler
     }
 
     /// <summary>
-    /// يطبّق إعدادات التذكير التي حفظها المستخدم. يلغي إشعار التذكير فقط عند التعطيل أو قبل إعادة الجدولة لمنع التكرار.
+    /// يطبّق إعدادات التذكير التي حفظها المستخدم. يلغي إشعارات التذكير السابقة فقط عند التعطيل أو قبل إعادة الجدولة لمنع التكرار.
     /// </summary>
     public static async Task<bool> ApplyUserSettingsAsync(
         INotificationService service,
         bool isEnabled,
         string? notifyTime,
+        bool windowEnabled,
+        string? startTimeText,
+        string? endTimeText,
         Action<string, string>? onAlert = null)
     {
 #if ANDROID
@@ -80,11 +97,34 @@ public static class ReminderScheduler
             if (!service.IsSupported)
                 return false;
 
-            // إلغاء إشعار التذكير الخاص بالتطبيق فقط وليس جميع الإشعارات
-            service.Cancel(ReminderScheduleLogic.ReminderNotificationId);
+            // إلغاء إشعارات التذكير الخاصة بالتطبيق فقط وليس جميع الإشعارات
+            await CancelReminderNotificationsAsync(service);
+            Tools.SaveNotifyScheduleSignature(string.Empty);
 
             if (!isEnabled || !ReminderScheduleLogic.TryParseIntervalHours(notifyTime, out double hours))
                 return true;
+
+            IReadOnlyList<ReminderSlot> slots = [];
+            TimeSpan startTime = TimeSpan.Zero;
+            TimeSpan endTime = TimeSpan.Zero;
+
+            if (windowEnabled)
+            {
+                if (!ReminderScheduleLogic.TryParseTimeOfDay(startTimeText, out startTime) ||
+                    !ReminderScheduleLogic.TryParseTimeOfDay(endTimeText, out endTime) ||
+                    !ReminderScheduleLogic.IsValidWindow(startTime, endTime))
+                {
+                    onAlert?.Invoke(AppResource.msg_ErrorTitle, AppResource.msg_InvalidNotifyWindow);
+                    return false;
+                }
+
+                slots = ReminderScheduleLogic.BuildDailySlots(hours, startTime, endTime);
+                if (slots.Count == 0)
+                {
+                    onAlert?.Invoke(AppResource.msg_ErrorTitle, AppResource.msg_InvalidNotifyWindow);
+                    return false;
+                }
+            }
 
             if (!await service.AreNotificationsEnabled())
             {
@@ -96,12 +136,31 @@ public static class ReminderScheduler
                 }
             }
 
-            await ScheduleInternalAsync(service, hours, TimeSpan.FromSeconds(3));
+            string expectedSignature = ReminderScheduleLogic.BuildScheduleSignature(windowEnabled, hours, startTime, endTime);
+
+            await ScheduleInternalAsync(
+                service,
+                windowEnabled: windowEnabled,
+                hours: hours,
+                slots: slots,
+                expectedSignature: expectedSignature,
+                pendingIds: null,
+                initialIntervalDelay: TimeSpan.FromSeconds(3));
             return true;
         }
         catch (Exception ex)
         {
             Debug.WriteLine($"ApplyUserSettingsAsync failed: {ex}");
+            try
+            {
+                await CancelReminderNotificationsAsync(service);
+                Tools.SaveNotifyScheduleSignature(string.Empty);
+            }
+            catch
+            {
+                // تجاهل أخطاء التنظيف الثانوية
+            }
+
             onAlert?.Invoke(AppResource.msg_ErrorTitle, AppResource.msg_NotifyError);
             return false;
         }
@@ -115,24 +174,88 @@ public static class ReminderScheduler
 #endif
     }
 
-    private static async Task ScheduleInternalAsync(INotificationService service, double hours, TimeSpan initialDelay)
+    private static async Task CancelReminderNotificationsAsync(
+        INotificationService service,
+        IReadOnlyCollection<int>? knownPendingIds = null)
     {
-        service.Cancel(ReminderScheduleLogic.ReminderNotificationId);
+        var idsToCancel = new HashSet<int> { ReminderScheduleLogic.ReminderNotificationId };
 
-        var notification = new NotificationRequest
+        if (knownPendingIds != null)
         {
-            NotificationId = ReminderScheduleLogic.ReminderNotificationId,
-            CategoryType = NotificationCategoryType.Alarm,
-            Title = AppResource.lblreminder,
-            Description = AppResource.msgreminder,
-            Schedule = new NotificationRequestSchedule
+            foreach (int id in knownPendingIds.Where(ReminderScheduleLogic.IsReminderNotificationId))
+                idsToCancel.Add(id);
+        }
+        else
+        {
+            var pending = await service.GetPendingNotificationList();
+            if (pending != null)
             {
-                NotifyTime = DateTime.Now.Add(initialDelay),
-                RepeatType = NotificationRepeat.TimeInterval,
-                NotifyRepeatInterval = TimeSpan.FromHours(hours)
+                foreach (var item in pending)
+                {
+                    if (ReminderScheduleLogic.IsReminderNotificationId(item.NotificationId))
+                        idsToCancel.Add(item.NotificationId);
+                }
             }
-        };
+        }
 
-        await service.Show(notification);
+        foreach (int id in idsToCancel)
+        {
+            service.Cancel(id);
+        }
+    }
+
+    private static async Task ScheduleInternalAsync(
+        INotificationService service,
+        bool windowEnabled,
+        double hours,
+        IReadOnlyList<ReminderSlot> slots,
+        string expectedSignature,
+        IReadOnlyCollection<int>? pendingIds,
+        TimeSpan initialIntervalDelay)
+    {
+        await CancelReminderNotificationsAsync(service, pendingIds);
+
+        DateTime now = DateTime.Now;
+
+        if (windowEnabled)
+        {
+            foreach (var slot in slots)
+            {
+                var dailyNotification = new NotificationRequest
+                {
+                    NotificationId = slot.NotificationId,
+                    CategoryType = NotificationCategoryType.Alarm,
+                    Title = AppResource.lblreminder,
+                    Description = AppResource.msgreminder,
+                    Schedule = new NotificationRequestSchedule
+                    {
+                        NotifyTime = ReminderScheduleLogic.GetNextOccurrence(now, slot.TimeOfDay),
+                        RepeatType = NotificationRepeat.Daily
+                    }
+                };
+
+                await service.Show(dailyNotification);
+            }
+        }
+        else
+        {
+            var notification = new NotificationRequest
+            {
+                NotificationId = ReminderScheduleLogic.ReminderNotificationId,
+                CategoryType = NotificationCategoryType.Alarm,
+                Title = AppResource.lblreminder,
+                Description = AppResource.msgreminder,
+                Schedule = new NotificationRequestSchedule
+                {
+                    NotifyTime = now.Add(initialIntervalDelay),
+                    RepeatType = NotificationRepeat.TimeInterval,
+                    NotifyRepeatInterval = TimeSpan.FromHours(hours)
+                }
+            };
+
+            await service.Show(notification);
+        }
+
+        Tools.SaveNotifyScheduleSignature(expectedSignature);
     }
 }

@@ -6,6 +6,20 @@ namespace ExpenseApp.Tests;
 public class ChartLayoutHelperTests
 {
     [Theory]
+    [InlineData(320f, 4, 56f, 320f)]
+    [InlineData(320f, 12, 48f, 576f)]
+    [InlineData(300f, 0, 56f, 300f)]
+    [InlineData(0f, 5, 56f, 280f)]
+    public void CalculateChartWidth_ExpandsOnlyWhenBarsExceedViewport(
+        float availableWidth,
+        int count,
+        float minSlotWidth,
+        float expected)
+    {
+        Assert.Equal(expected, ChartLayoutHelper.CalculateChartWidth(availableWidth, count, minSlotWidth));
+    }
+
+    [Theory]
     [InlineData(320f, 4, 50f)]
     [InlineData(120f, 4, 30f)]
     [InlineData(200f, 4, 50f)]

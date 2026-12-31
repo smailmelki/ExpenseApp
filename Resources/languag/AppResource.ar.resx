@@ -447,4 +447,187 @@
   <data name="msg_InvalidDateRange" xml:space="preserve">
     <value>تاريخ البداية لا يمكن أن يكون بعد تاريخ النهاية.</value>
   </data>
+  <data name="lblNotifyWindow" xml:space="preserve">
+    <value>خلال فترة زمنية محددة فقط</value>
+  </data>
+  <data name="lblFromTime" xml:space="preserve">
+    <value>من الساعة</value>
+  </data>
+  <data name="lblToTime" xml:space="preserve">
+    <value>إلى الساعة</value>
+  </data>
+  <data name="lblNotifyTimesPreview" xml:space="preserve">
+    <value>أوقات الإشعارات اليومية: {0}</value>
+  </data>
+  <data name="lblNotifyAllDay" xml:space="preserve">
+    <value>تعمل الإشعارات طوال اليوم (24 ساعة)</value>
+  </data>
+  <data name="msg_InvalidNotifyWindow" xml:space="preserve">
+    <value>وقت البداية والنهاية لا يمكن أن يكونا متطابقين.</value>
+  </data>
+  <data name="lblChartByCategory" xml:space="preserve">
+    <value>حسب التصنيف</value>
+  </data>
+  <data name="lblChartByMonth" xml:space="preserve">
+    <value>حسب الشهر</value>
+  </data>
+  <data name="lblAppUpdate" xml:space="preserve">
+    <value>تحديث التطبيق</value>
+  </data>
+  <data name="lblInstalledVersion" xml:space="preserve">
+    <value>الإصدار المثبت: {0} ({1})</value>
+  </data>
+  <data name="lblUpdateManualBadge" xml:space="preserve">
+    <value>يدوي</value>
+  </data>
+  <data name="lblUpdateCheckingBadge" xml:space="preserve">
+    <value>جارٍ الفحص</value>
+  </data>
+  <data name="lblUpdateAvailableBadge" xml:space="preserve">
+    <value>يتوفر تحديث</value>
+  </data>
+  <data name="lblUpdateUpToDateBadge" xml:space="preserve">
+    <value>محدّث</value>
+  </data>
+  <data name="lblUpdateNoReleasesBadge" xml:space="preserve">
+    <value>لا توجد إصدارات</value>
+  </data>
+  <data name="lblUpdateDownloadingBadge" xml:space="preserve">
+    <value>جارٍ التنزيل</value>
+  </data>
+  <data name="lblUpdateReadyBadge" xml:space="preserve">
+    <value>جاهز للتثبيت</value>
+  </data>
+  <data name="lblUpdateErrorBadge" xml:space="preserve">
+    <value>خطأ</value>
+  </data>
+  <data name="lblUpdateCancelledBadge" xml:space="preserve">
+    <value>ملغى</value>
+  </data>
+  <data name="lblUpdateDescription" xml:space="preserve">
+    <value>تحقق يدوياً من وجود إصدار جديد عبر مستودع الإصدارات المركزي (MelkiApps-Releases). لا يتم إجراء أي اتصال بالإنترنت عند تشغيل التطبيق.</value>
+  </data>
+  <data name="lblUpdateLastChecked" xml:space="preserve">
+    <value>آخر فحص: {0}</value>
+  </data>
+  <data name="lblUpdateNeverChecked" xml:space="preserve">
+    <value>لم يتم الفحص بعد</value>
+  </data>
+  <data name="btnCheckUpdate" xml:space="preserve">
+    <value>التحقق من وجود تحديث</value>
+  </data>
+  <data name="lblUpdateConnecting" xml:space="preserve">
+    <value>جارٍ الاتصال بـ GitHub...</value>
+  </data>
+  <data name="lblUpdatePrompt" xml:space="preserve">
+    <value>اضغط على الزر للتحقق من توفر إصدار أحدث.</value>
+  </data>
+  <data name="lblUpdateWhatsNew" xml:space="preserve">
+    <value>ما الجديد في هذا الإصدار:</value>
+  </data>
+  <data name="lblUpdateDefaultNotes" xml:space="preserve">
+    <value>تحسينات عامة وإصلاحات للأخطاء.</value>
+  </data>
+  <data name="lblUpdateTagMeta" xml:space="preserve">
+    <value>الإصدار: {0}</value>
+  </data>
+  <data name="lblUpdateSizeMeta" xml:space="preserve">
+    <value>الحجم: {0}</value>
+  </data>
+  <data name="lblUpdateDateMeta" xml:space="preserve">
+    <value>التاريخ: {0}</value>
+  </data>
+  <data name="btnDownloadAndInstall" xml:space="preserve">
+    <value>تنزيل وتثبيت التحديث</value>
+  </data>
+  <data name="btnInstallNow" xml:space="preserve">
+    <value>تثبيت التحديث الآن</value>
+  </data>
+  <data name="btnRetryUpdate" xml:space="preserve">
+    <value>إعادة المحاولة</value>
+  </data>
+  <data name="btnCancelDownload" xml:space="preserve">
+    <value>إلغاء التنزيل</value>
+  </data>
+  <data name="btnOpenReleasePage" xml:space="preserve">
+    <value>عرض صفحة الإصدار في المتصفح</value>
+  </data>
+  <data name="btnDownloadInBrowser" xml:space="preserve">
+    <value>تنزيل التحديث من المتصفح</value>
+  </data>
+  <data name="msgUpdateAvailable" xml:space="preserve">
+    <value>يتوفر إصدار أحدث ({0}).</value>
+  </data>
+  <data name="msgUpdateUpToDate" xml:space="preserve">
+    <value>أنت تستخدم أحدث إصدار ({0}).</value>
+  </data>
+  <data name="msgUpdateManifestNotFound" xml:space="preserve">
+    <value>لم يتم العثور على ملف الإصدارات المركزي حتى الآن.</value>
+  </data>
+  <data name="msgUpdateAppNotFound" xml:space="preserve">
+    <value>لا توجد إصدارات منشورة لهذا التطبيق في المستودع المركزي حتى الآن.</value>
+  </data>
+  <data name="msgUpdateInvalidVersion" xml:space="preserve">
+    <value>تعذّر قراءة رقم الإصدار من ملف الإصدارات المركزي.</value>
+  </data>
+  <data name="msgUpdateChecking" xml:space="preserve">
+    <value>جارٍ التحقق من أحدث إصدار...</value>
+  </data>
+  <data name="msgUpdateCancelled" xml:space="preserve">
+    <value>تم إلغاء العملية.</value>
+  </data>
+  <data name="msgUpdateTimeout" xml:space="preserve">
+    <value>انتهت مهلة الاتصال. حاول مجدداً.</value>
+  </data>
+  <data name="msgUpdateInvalidJson" xml:space="preserve">
+    <value>تعذّر قراءة ملف الإصدارات المركزي (تنسيق JSON غير صالح).</value>
+  </data>
+  <data name="msgUpdateNetworkError" xml:space="preserve">
+    <value>تعذّر الاتصال بمستودع الإصدارات. تحقق من الإنترنت ثم حاول مجدداً.</value>
+  </data>
+  <data name="msgUpdateRateLimited" xml:space="preserve">
+    <value>تم تجاوز حد الطلبات مؤقتاً. حاول بعد قليل أو افتح صفحة الإصدارات.</value>
+  </data>
+  <data name="msgUpdateUnexpectedError" xml:space="preserve">
+    <value>حدث خطأ غير متوقع أثناء التحقق من التحديث.</value>
+  </data>
+  <data name="msgUpdatePreparingDownload" xml:space="preserve">
+    <value>جارٍ بدء التنزيل...</value>
+  </data>
+  <data name="msgUpdateDownloadedBytes" xml:space="preserve">
+    <value>تم تنزيل {0}</value>
+  </data>
+  <data name="msgUpdateDownloadComplete" xml:space="preserve">
+    <value>اكتمل تنزيل التحديث والتحقق منه بنجاح.</value>
+  </data>
+  <data name="msgUpdateDownloadFailed" xml:space="preserve">
+    <value>تعذّر تنزيل ملف التحديث. تحقق من الاتصال أو نزّله عبر المتصفح.</value>
+  </data>
+  <data name="msgUpdateVerificationFailed" xml:space="preserve">
+    <value>فشل التحقق من سلامة ملف التحديث (SHA-256 أو الحجم غير متطابق). تم رفض التثبيت.</value>
+  </data>
+  <data name="msgUpdateMissingChecksum" xml:space="preserve">
+    <value>بيانات التحديث تفتقد بصمة التحقق (SHA-256). تم رفض التنزيل لأسباب أمنية.</value>
+  </data>
+  <data name="msgUpdateInstallerLaunched" xml:space="preserve">
+    <value>تم فتح مثبّت النظام. أكمل خطوات التثبيت من النافذة المنبثقة.</value>
+  </data>
+  <data name="msgUpdateInstallPermissionTitle" xml:space="preserve">
+    <value>إذن التثبيت مطلوب</value>
+  </data>
+  <data name="msgUpdateInstallPermissionBody" xml:space="preserve">
+    <value>يتطلب نظام أندرويد السماح بتثبيت التطبيقات من هذا المصدر لإتمام التحديث. هل تريد فتح الإعدادات لتفعيله الآن؟</value>
+  </data>
+  <data name="btnOpenSettings" xml:space="preserve">
+    <value>فتح الإعدادات</value>
+  </data>
+  <data name="btnLater" xml:space="preserve">
+    <value>لاحقاً</value>
+  </data>
+  <data name="msgUpdateReturnAfterPermission" xml:space="preserve">
+    <value>بعد تفعيل الإذن، عد إلى هنا واضغط على «تثبيت التحديث الآن».</value>
+  </data>
+  <data name="msgUpdateInstallFailed" xml:space="preserve">
+    <value>تعذّر بدء التثبيت التلقائي. يمكنك التنزيل من المتصفح.</value>
+  </data>
 </root>

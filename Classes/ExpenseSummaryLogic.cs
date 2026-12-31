@@ -5,6 +5,10 @@ namespace ExpenseApp.Classes;
 
 public record DayExpenseRow(int ID, int ParentID, string CategoryTitle, string? Note, DateTime Date, decimal Amount);
 
+public record CategoryTotalRow(int ParentID, string Title, string Color, decimal Total);
+
+public record MonthTotalRow(int Month, decimal Total);
+
 public record ExpenseDateRangeResult(
     bool IsValid,
     List<DayExpenseRow> Items,
@@ -17,6 +21,53 @@ public record ExpenseDateRangeResult(
 /// </summary>
 public static class ExpenseSummaryLogic
 {
+    /// <summary>
+    /// يجمّع مصروفات السنة حسب التصنيف مرتّبة تنازلياً بدقة decimal، مع إظهار التصنيف المفقود باسم بديل.
+    /// </summary>
+    public static List<CategoryTotalRow> BuildYearlyCategoryTotals(
+        IEnumerable<DetailItem> detailItems,
+        IReadOnlyDictionary<int, TreeItem> categories,
+        string unknownCategoryTitle)
+    {
+        return detailItems
+            .GroupBy(d => d.ParentID)
+            .Select(g =>
+            {
+                categories.TryGetValue(g.Key, out var cat);
+                string title = string.IsNullOrWhiteSpace(cat?.Title) ? unknownCategoryTitle : cat.Title;
+                string color = string.IsNullOrWhiteSpace(cat?.color) ? "#808080" : cat.color;
+                decimal total = g.Sum(item => item.Amount);
+                return new CategoryTotalRow(g.Key, title, color, total);
+            })
+            .Where(row => row.Total > 0m)
+            .OrderByDescending(row => row.Total)
+            .ToList();
+    }
+
+    /// <summary>
+    /// يجمّع مصروفات السنة على الأشهر الاثني عشر (1 إلى 12) بدقة decimal.
+    /// </summary>
+    public static List<MonthTotalRow> BuildYearlyMonthTotals(
+        IEnumerable<DetailItem> detailItems,
+        int year)
+    {
+        var totalsByMonth = new decimal[13];
+        foreach (var item in detailItems)
+        {
+            if (item.Date.Year == year && item.Date.Month >= 1 && item.Date.Month <= 12)
+            {
+                totalsByMonth[item.Date.Month] += item.Amount;
+            }
+        }
+
+        var result = new List<MonthTotalRow>(12);
+        for (int month = 1; month <= 12; month++)
+        {
+            result.Add(new MonthTotalRow(month, totalsByMonth[month]));
+        }
+
+        return result;
+    }
     /// <summary>
     /// يبحث عن جميع المصروفات بين تاريخين شاملين (من بداية يوم البداية حتى نهاية يوم النهاية)
     /// عبر جميع السنوات، مع LEFT JOIN للتصنيفات وترتيب من الأحدث إلى الأقدم وحساب الإجمالي بدقة decimal.

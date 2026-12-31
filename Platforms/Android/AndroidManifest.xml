@@ -1,10 +1,22 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.melkicompany.masrofi">
 	<!-- تعطيل النسخ الاحتياطي التلقائي للنظام لحماية خصوصية البيانات المالية ومنع نسخ ملفات SQLite/WAL غير متسقة خارج آلية النسخ اليدوي الآمنة -->
-	<application android:allowBackup="false" android:icon="@mipmap/app_icon" android:supportsRtl="true" android:label="مصروفي"></application>
+	<application android:allowBackup="false" android:icon="@mipmap/app_icon" android:supportsRtl="true" android:label="مصروفي">
+		<!-- مشاركة ملف التحديث APK مع مثبّت النظام بشكل آمن عبر FileProvider -->
+		<provider
+			android:name="androidx.core.content.FileProvider"
+			android:authorities="${applicationId}.fileprovider"
+			android:exported="false"
+			android:grantUriPermissions="true">
+			<meta-data
+				android:name="android.support.FILE_PROVIDER_PATHS"
+				android:resource="@xml/file_paths" />
+		</provider>
+	</application>
 	<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 	<uses-permission android:name="android.permission.INTERNET" />
 	<uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+	<uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
 	<!-- مطلوبة لإعادة جدولة تذكير المصروفات بعد إعادة تشغيل الجهاز عبر ScheduledAlarmReceiver في Plugin.LocalNotification -->
 	<uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
 	<!-- مطلوبة لنافذة حفظ النسخة الاحتياطية على أجهزة Android 12 فأقل فقط (وثائق CommunityToolkit FileSaver) -->

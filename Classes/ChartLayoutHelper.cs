@@ -6,6 +6,17 @@ namespace ExpenseApp.Classes;
 public static class ChartLayoutHelper
 {
     public const float MaxSlotWidth = 50f;
+    public const float DefaultMinSlotWidth = 56f;
+
+    public static float CalculateChartWidth(float availableWidth, int count, float minSlotWidth = DefaultMinSlotWidth)
+    {
+        float safeAvailable = availableWidth > 0f ? availableWidth : 0f;
+        if (count <= 0 || minSlotWidth <= 0f)
+            return safeAvailable;
+
+        float required = count * minSlotWidth;
+        return required > safeAvailable ? required : safeAvailable;
+    }
 
     public static float CalculateSlotWidth(float width, int count)
     {

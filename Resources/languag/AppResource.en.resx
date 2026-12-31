@@ -447,4 +447,187 @@
   <data name="msg_InvalidDateRange" xml:space="preserve">
     <value>Start date cannot be after end date.</value>
   </data>
+  <data name="lblNotifyWindow" xml:space="preserve">
+    <value>During a specific time window only</value>
+  </data>
+  <data name="lblFromTime" xml:space="preserve">
+    <value>From</value>
+  </data>
+  <data name="lblToTime" xml:space="preserve">
+    <value>To</value>
+  </data>
+  <data name="lblNotifyTimesPreview" xml:space="preserve">
+    <value>Daily times: {0}</value>
+  </data>
+  <data name="lblNotifyAllDay" xml:space="preserve">
+    <value>Notifications run all day (24 hours)</value>
+  </data>
+  <data name="msg_InvalidNotifyWindow" xml:space="preserve">
+    <value>Start time and end time cannot be the same.</value>
+  </data>
+  <data name="lblChartByCategory" xml:space="preserve">
+    <value>By Category</value>
+  </data>
+  <data name="lblChartByMonth" xml:space="preserve">
+    <value>By Month</value>
+  </data>
+  <data name="lblAppUpdate" xml:space="preserve">
+    <value>App Update</value>
+  </data>
+  <data name="lblInstalledVersion" xml:space="preserve">
+    <value>Installed version: {0} ({1})</value>
+  </data>
+  <data name="lblUpdateManualBadge" xml:space="preserve">
+    <value>Manual</value>
+  </data>
+  <data name="lblUpdateCheckingBadge" xml:space="preserve">
+    <value>Checking</value>
+  </data>
+  <data name="lblUpdateAvailableBadge" xml:space="preserve">
+    <value>Update Available</value>
+  </data>
+  <data name="lblUpdateUpToDateBadge" xml:space="preserve">
+    <value>Up to Date</value>
+  </data>
+  <data name="lblUpdateNoReleasesBadge" xml:space="preserve">
+    <value>No Releases</value>
+  </data>
+  <data name="lblUpdateDownloadingBadge" xml:space="preserve">
+    <value>Downloading</value>
+  </data>
+  <data name="lblUpdateReadyBadge" xml:space="preserve">
+    <value>Ready</value>
+  </data>
+  <data name="lblUpdateErrorBadge" xml:space="preserve">
+    <value>Error</value>
+  </data>
+  <data name="lblUpdateCancelledBadge" xml:space="preserve">
+    <value>Cancelled</value>
+  </data>
+  <data name="lblUpdateDescription" xml:space="preserve">
+    <value>Manually check for a new version from the central repository (MelkiApps-Releases). No network call is made on app startup.</value>
+  </data>
+  <data name="lblUpdateLastChecked" xml:space="preserve">
+    <value>Last checked: {0}</value>
+  </data>
+  <data name="lblUpdateNeverChecked" xml:space="preserve">
+    <value>Not checked yet</value>
+  </data>
+  <data name="btnCheckUpdate" xml:space="preserve">
+    <value>Check for Updates</value>
+  </data>
+  <data name="lblUpdateConnecting" xml:space="preserve">
+    <value>Connecting to GitHub...</value>
+  </data>
+  <data name="lblUpdatePrompt" xml:space="preserve">
+    <value>Tap the button to check for a newer version.</value>
+  </data>
+  <data name="lblUpdateWhatsNew" xml:space="preserve">
+    <value>What's new in this release:</value>
+  </data>
+  <data name="lblUpdateDefaultNotes" xml:space="preserve">
+    <value>General improvements and bug fixes.</value>
+  </data>
+  <data name="lblUpdateTagMeta" xml:space="preserve">
+    <value>Version: {0}</value>
+  </data>
+  <data name="lblUpdateSizeMeta" xml:space="preserve">
+    <value>Size: {0}</value>
+  </data>
+  <data name="lblUpdateDateMeta" xml:space="preserve">
+    <value>Date: {0}</value>
+  </data>
+  <data name="btnDownloadAndInstall" xml:space="preserve">
+    <value>Download &amp; Install Update</value>
+  </data>
+  <data name="btnInstallNow" xml:space="preserve">
+    <value>Install Update Now</value>
+  </data>
+  <data name="btnRetryUpdate" xml:space="preserve">
+    <value>Try Again</value>
+  </data>
+  <data name="btnCancelDownload" xml:space="preserve">
+    <value>Cancel Download</value>
+  </data>
+  <data name="btnOpenReleasePage" xml:space="preserve">
+    <value>View Release in Browser</value>
+  </data>
+  <data name="btnDownloadInBrowser" xml:space="preserve">
+    <value>Download from Browser</value>
+  </data>
+  <data name="msgUpdateAvailable" xml:space="preserve">
+    <value>A newer version ({0}) is available.</value>
+  </data>
+  <data name="msgUpdateUpToDate" xml:space="preserve">
+    <value>You are using the latest version ({0}).</value>
+  </data>
+  <data name="msgUpdateManifestNotFound" xml:space="preserve">
+    <value>The central releases manifest was not found yet.</value>
+  </data>
+  <data name="msgUpdateAppNotFound" xml:space="preserve">
+    <value>No releases are published for this app yet.</value>
+  </data>
+  <data name="msgUpdateInvalidVersion" xml:space="preserve">
+    <value>Could not read the version number from the releases manifest.</value>
+  </data>
+  <data name="msgUpdateChecking" xml:space="preserve">
+    <value>Checking for the latest version...</value>
+  </data>
+  <data name="msgUpdateCancelled" xml:space="preserve">
+    <value>Operation cancelled.</value>
+  </data>
+  <data name="msgUpdateTimeout" xml:space="preserve">
+    <value>Connection timed out. Please try again.</value>
+  </data>
+  <data name="msgUpdateInvalidJson" xml:space="preserve">
+    <value>Failed to parse the releases manifest (invalid JSON).</value>
+  </data>
+  <data name="msgUpdateNetworkError" xml:space="preserve">
+    <value>Could not connect to the releases repository. Check your internet connection and try again.</value>
+  </data>
+  <data name="msgUpdateRateLimited" xml:space="preserve">
+    <value>Rate limit exceeded temporarily. Try again later or open the releases page.</value>
+  </data>
+  <data name="msgUpdateUnexpectedError" xml:space="preserve">
+    <value>An unexpected error occurred while checking for updates.</value>
+  </data>
+  <data name="msgUpdatePreparingDownload" xml:space="preserve">
+    <value>Starting download...</value>
+  </data>
+  <data name="msgUpdateDownloadedBytes" xml:space="preserve">
+    <value>Downloaded {0}</value>
+  </data>
+  <data name="msgUpdateDownloadComplete" xml:space="preserve">
+    <value>Update downloaded and verified successfully.</value>
+  </data>
+  <data name="msgUpdateDownloadFailed" xml:space="preserve">
+    <value>Failed to download the update file. Check your connection or download via browser.</value>
+  </data>
+  <data name="msgUpdateVerificationFailed" xml:space="preserve">
+    <value>Update integrity verification failed (SHA-256 or size mismatch). Installation was rejected.</value>
+  </data>
+  <data name="msgUpdateMissingChecksum" xml:space="preserve">
+    <value>Update metadata is missing a SHA-256 checksum. Download refused for security reasons.</value>
+  </data>
+  <data name="msgUpdateInstallerLaunched" xml:space="preserve">
+    <value>System installer opened. Complete the installation from the prompt.</value>
+  </data>
+  <data name="msgUpdateInstallPermissionTitle" xml:space="preserve">
+    <value>Install Permission Required</value>
+  </data>
+  <data name="msgUpdateInstallPermissionBody" xml:space="preserve">
+    <value>Android requires permission to install apps from this source to complete the update. Open settings to enable it now?</value>
+  </data>
+  <data name="btnOpenSettings" xml:space="preserve">
+    <value>Open Settings</value>
+  </data>
+  <data name="btnLater" xml:space="preserve">
+    <value>Later</value>
+  </data>
+  <data name="msgUpdateReturnAfterPermission" xml:space="preserve">
+    <value>After enabling the permission, return here and tap "Install Update Now".</value>
+  </data>
+  <data name="msgUpdateInstallFailed" xml:space="preserve">
+    <value>Could not launch the installer. You can download it from the browser.</value>
+  </data>
 </root>
