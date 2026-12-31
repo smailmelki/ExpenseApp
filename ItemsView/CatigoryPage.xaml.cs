@@ -85,25 +85,22 @@ public partial class CatigoryPage : ContentPage
         {
             if ((sender as ImageButton)?.BindingContext is TreeItem item)
             {
-                bool isArabic = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName.Equals("ar", StringComparison.OrdinalIgnoreCase);
-
                 using (var db = new DBContext())
                 {
                     int linkedCount = CategoryLogic.GetLinkedExpenseCount(db, item.ID);
                     if (linkedCount > 0)
                     {
-                        string title = isArabic ? "لا يمكن حذف التصنيف" : "Cannot Delete Category";
-                        string msg = isArabic
-                            ? $"لا يمكن حذف التصنيف \"{item.Title}\" لوجود {linkedCount} مصروف مرتبط به. يرجى تعديل أو حذف المصروفات المرتبطة أولاً."
-                            : $"Category \"{item.Title}\" cannot be deleted because it has {linkedCount} linked expense(s). Please reassign or delete those expenses first.";
-                        await DisplayAlertAsync(title, msg, "OK");
+                        string title = AppResource.msg_CategoryDeleteBlockedTitle;
+                        string msg = string.Format(AppResource.msg_CategoryDeleteBlockedBody, item.Title, linkedCount);
+                        await DisplayAlertAsync(title, msg, AppResource.msg_Ok);
                         return;
                     }
                 }
 
+                string questionMark = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName.Equals("ar", StringComparison.OrdinalIgnoreCase) ? "؟" : "?";
                 bool answer = await DisplayAlertAsync(
                     AppResource.lblDelete,
-                    $"{AppResource.lblDeleteMsg} \"{item.Title}\"؟",
+                    $"{AppResource.lblDeleteMsg} \"{item.Title}\"{questionMark}",
                     AppResource.lblYes,
                     AppResource.lblNo);
 
@@ -113,8 +110,8 @@ public partial class CatigoryPage : ContentPage
                     var deleteResult = CategoryLogic.TryDeleteCategory(db, item.ID);
                     if (!deleteResult.Success)
                     {
-                        string title = isArabic ? "لا يمكن حذف التصنيف" : "Cannot Delete Category";
-                        await DisplayAlertAsync(title, deleteResult.ErrorMessage ?? "Delete failed.", "OK");
+                        string title = AppResource.msg_CategoryDeleteBlockedTitle;
+                        await DisplayAlertAsync(title, deleteResult.ErrorMessage ?? AppResource.msg_ErrorTitle, AppResource.msg_Ok);
                         return;
                     }
                     LoadCategories();

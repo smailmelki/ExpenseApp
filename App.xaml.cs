@@ -10,17 +10,36 @@ namespace ExpenseApp
         {
             InitializeComponent();
 
-            // تعيين اللغة الافتراضية (مثلاً العربية)
-            CultureInfo.CurrentUICulture = CultureManeger.GetCultureInfo(Tools.Long);
-            MainPage = StartupState.DatabaseError is { } startupError
-                ? new StartupErrorPage(startupError)
-                : new AppShell();
+            // تعيين اللغة الافتراضية
+            CultureInfo.CurrentUICulture =
+                CultureManeger.GetCultureInfo(Tools.Long);
         }
 
-        //protected override Window CreateWindow(IActivationState? activationState)
-        //{
-        //    return new Window(new NavigationPage(new MainPage()));
+        protected override Window CreateWindow(IActivationState? activationState)
+        {
+            Page startPage = StartupState.DatabaseError is { } startupError
+                ? new StartupErrorPage(startupError)
+                : new AppShell();
 
-        //}
+            return new Window(startPage);
+        }
+
+        protected override void OnStart()
+        {
+            base.OnStart();
+            if (StartupState.DatabaseError == null)
+            {
+                _ = ReminderScheduler.SyncReminderAsync();
+            }
+        }
+
+        protected override void OnResume()
+        {
+            base.OnResume();
+            if (StartupState.DatabaseError == null)
+            {
+                _ = ReminderScheduler.SyncReminderAsync();
+            }
+        }
     }
 }

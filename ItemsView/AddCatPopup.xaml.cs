@@ -60,11 +60,10 @@ public partial class AddCatPopup : Popup<TreeItem?>
         var validation = CategoryLogic.ValidateTitle(db, txtItemTitle.Text, treeItem.ID);
         if (!validation.IsValid)
         {
-            bool isArabic = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName.Equals("ar", StringComparison.OrdinalIgnoreCase);
             string msg = validation.ErrorMessage switch
             {
-                "too_long" => isArabic ? $"اسم التصنيف يجب ألا يتجاوز {CategoryLogic.MaxTitleLength} حرفاً." : $"Category name must be {CategoryLogic.MaxTitleLength} characters or fewer.",
-                "duplicate" => isArabic ? "يوجد تصنيف بهذا الاسم مسبقاً." : "A category with this name already exists.",
+                "too_long" => string.Format(AppResource.msg_CategoryNameTooLong, CategoryLogic.MaxTitleLength),
+                "duplicate" => AppResource.msg_CategoryNameDuplicate,
                 _ => AppResource.msg_error4
             };
             await Toast.Make(msg, ToastDuration.Short, 14).Show();

@@ -1,5 +1,6 @@
 ﻿using ExpenseApp.Resources.languag;
 using System.Globalization;
+using System.Linq;
 
 namespace ExpenseApp.Classes
 {
@@ -15,21 +16,32 @@ namespace ExpenseApp.Classes
             new Currency { Name = AppResource.Cur_GBP, Symbol = "£", Culture = "en-GB" },
             new Currency { Name = AppResource.Cur_JPY, Symbol = "¥", Culture = "ja-JP" }
         };
+
         /// <summary>
-        /// اعادة تحميل الصفحة الرئيسية
+        /// تغيير لغة التطبيق وتحديث ثقافة الخيوط وإعادة إنشاء الصفحة.
         /// </summary>
-        /// <param name="languageCode"></param>
         public static void ChangeLanguage(string languageCode)
         {
             var culture = GetCultureInfo(languageCode);
+
             Thread.CurrentThread.CurrentCulture = culture;
             Thread.CurrentThread.CurrentUICulture = culture;
-            // إعادة إنشاء الصفحة الرئيسية لتطبيق التغييرات
-            App.Current.MainPage = new AppShell();
+
+            CultureInfo.DefaultThreadCurrentCulture = culture;
+            CultureInfo.DefaultThreadCurrentUICulture = culture;
+
+            // استخدام النافذة الحالية بدلاً من MainPage
+            var window = Application.Current?.Windows.FirstOrDefault();
+
+            if (window != null)
+            {
+                window.Page = new AppShell();
+            }
         }
 
         /// <summary>
-        /// ثقافة التواريخ وأسماء الشهور: حسب لغة الواجهة وبالتقويم الميلادي (لا علاقة لها بالعملة).
+        /// ثقافة التواريخ وأسماء الشهور حسب لغة الواجهة،
+        /// وبالتقويم الميلادي دائماً، دون التأثر بثقافة العملة.
         /// </summary>
         public static CultureInfo GetDateCulture()
         {
@@ -39,13 +51,14 @@ namespace ExpenseApp.Classes
         public static CultureInfo GetCultureInfo(string culture)
         {
             CultureInfo cultureInfo = new CultureInfo(culture);
-            //cultureInfo.NumberFormat.CurrencySymbol = Tools.currency;
-            //AppResource.Sym_DZD
-            cultureInfo.NumberFormat.CurrencySymbol = Preferences.Default.Get<string>("Caruncy", "دج");
+
+            cultureInfo.NumberFormat.CurrencySymbol =
+                Preferences.Default.Get<string>("Caruncy", "دج");
+
             return cultureInfo;
-            //return new CultureInfo(culture);
         }
     }
+
     // كائن لتمثيل العملة
     public class Currency
     {

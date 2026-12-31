@@ -139,19 +139,19 @@
     <value>3 Hours</value>
   </data>
   <data name="Languag" xml:space="preserve">
-    <value>Languag</value>
+    <value>Language</value>
   </data>
   <data name="lblBackup" xml:space="preserve">
     <value>Backup and restore your data</value>
   </data>
   <data name="lblBalance" xml:space="preserve">
-    <value>Wallet Balance : The salary or the designated amount for monthly expenses</value>
+    <value>Wallet Balance: The salary or amount allocated for monthly expenses</value>
   </data>
   <data name="lblName" xml:space="preserve">
-    <value>Edit Name and avatar</value>
+    <value>Edit Name</value>
   </data>
   <data name="lblNoyify" xml:space="preserve">
-    <value>Send a reminder notification to log expenses svery</value>
+    <value>Send a reminder notification to log expenses every</value>
   </data>
   <data name="Light" xml:space="preserve">
     <value>Light</value>
@@ -187,13 +187,13 @@
     <value>Today's Expenses</value>
   </data>
   <data name="lblExpMonth" xml:space="preserve">
-    <value>Total Expenses</value>
+    <value>Monthly Expenses</value>
   </data>
   <data name="lblExpRecent" xml:space="preserve">
     <value>Recent Expenses</value>
   </data>
   <data name="EmptyCollection" xml:space="preserve">
-    <value>you don't spend any mony today? Don't forget to log expenses.</value>
+    <value>Haven't spent anything today? Don't forget to record your expenses.</value>
   </data>
   <data name="homeTitle" xml:space="preserve">
     <value>Home Page</value>
@@ -205,7 +205,7 @@
     <value>Yearly Expenses</value>
   </data>
   <data name="lblStatisTotal" xml:space="preserve">
-    <value>Total </value>
+    <value>Total:</value>
   </data>
   <data name="statisticTitle" xml:space="preserve">
     <value>Statistics</value>
@@ -214,7 +214,7 @@
     <value>Show Details</value>
   </data>
   <data name="lblShellStatestic" xml:space="preserve">
-    <value>Statestics</value>
+    <value>Statistics</value>
   </data>
   <data name="lblShellHome" xml:space="preserve">
     <value>Home</value>
@@ -247,25 +247,25 @@
     <value>Notes</value>
   </data>
   <data name="lblDescription" xml:space="preserve">
-    <value>Description</value>
+    <value>Description used to easily find your expenses</value>
   </data>
   <data name="lblNoItems" xml:space="preserve">
-    <value>NoI tems</value>
+    <value>No items</value>
   </data>
   <data name="lblDetails" xml:space="preserve">
-    <value>DetailsMonthly</value>
+    <value>Month Details</value>
   </data>
   <data name="lblItem" xml:space="preserve">
     <value>Item</value>
   </data>
   <data name="lblCatigory" xml:space="preserve">
-    <value>Catigory</value>
+    <value>Category</value>
   </data>
   <data name="lblPrix" xml:space="preserve">
-    <value>Prix</value>
+    <value>Amount</value>
   </data>
   <data name="lblDeleteMsg" xml:space="preserve">
-    <value>Delete message</value>
+    <value>Do you want to delete</value>
   </data>
   <data name="lblYes" xml:space="preserve">
     <value>Yes</value>
@@ -283,10 +283,10 @@
     <value>Select action</value>
   </data>
   <data name="lblreminder" xml:space="preserve">
-    <value>reminder</value>
+    <value>Reminder</value>
   </data>
   <data name="msgreminder" xml:space="preserve">
-    <value>reminder</value>
+    <value>Don't forget to record today's expenses.</value>
   </data>
   <data name="Cur_DZD" xml:space="preserve">
     <value>Algerian Dinar</value>
@@ -295,49 +295,49 @@
     <value>DZD</value>
   </data>
   <data name="Cur_SAR" xml:space="preserve">
-    <value>SAR</value>
+    <value>Saudi Riyal</value>
   </data>
   <data name="Cur_USD" xml:space="preserve">
-    <value>USD</value>
+    <value>US Dollar</value>
   </data>
   <data name="Cur_euro" xml:space="preserve">
-    <value>EURO</value>
+    <value>Euro</value>
   </data>
   <data name="Cur_GBP" xml:space="preserve">
-    <value>GBP</value>
+    <value>British Pound</value>
   </data>
   <data name="Cur_JPY" xml:space="preserve">
-    <value>JPY</value>
+    <value>Japanese Yen</value>
   </data>
   <data name="msg_Saved" xml:space="preserve">
     <value>Saved</value>
   </data>
   <data name="msg_NotifyTime" xml:space="preserve">
-    <value>Notify Time</value>
+    <value>You must choose the alert time.</value>
   </data>
   <data name="msg_BackUp1" xml:space="preserve">
-    <value>Errur</value>
+    <value>No location has been selected to save a copy of the database.</value>
   </data>
   <data name="msg_BackUp2" xml:space="preserve">
-    <value>BackUp Done</value>
+    <value>A copy of the database has been created.</value>
   </data>
   <data name="Msg_BackUp3" xml:space="preserve">
-    <value>BackUp Error</value>
+    <value>Error creating a copy of the database</value>
   </data>
   <data name="msg_Restor1" xml:space="preserve">
-    <value>DataBase Not Found</value>
+    <value>No backup file selected.</value>
   </data>
   <data name="msg_Restor2" xml:space="preserve">
-    <value>Restore Done</value>
+    <value>The database was restored successfully.</value>
   </data>
   <data name="msg_Restore3" xml:space="preserve">
-    <value>Restore Error</value>
+    <value>Database restore failed.</value>
   </data>
   <data name="msg_Restor4" xml:space="preserve">
-    <value>Error Shema</value>
+    <value>The database structure is different.</value>
   </data>
   <data name="msg_Restor5" xml:space="preserve">
-    <value>Other Error </value>
+    <value>An error occurred while restoring the database.</value>
   </data>
   <data name="lblDeleteSecces" xml:space="preserve">
     <value>Deleted successfully</value>
@@ -346,22 +346,22 @@
     <value>The deletion has been undone.</value>
   </data>
   <data name="btnBack" xml:space="preserve">
-    <value>retreat</value>
+    <value>Undo</value>
   </data>
   <data name="btnSave" xml:space="preserve">
     <value>Save</value>
   </data>
   <data name="msg_error1" xml:space="preserve">
-    <value>Category must be selected</value>
+    <value>Please select a category.</value>
   </data>
   <data name="msg_error2" xml:space="preserve">
-    <value>Amount must be entered</value>
+    <value>Please enter the amount.</value>
   </data>
   <data name="msg_error3" xml:space="preserve">
-    <value>The amount must be entered correctly.</value>
+    <value>Please enter a valid amount.</value>
   </data>
   <data name="msg_error4" xml:space="preserve">
-    <value>You must enter the item title first.</value>
+    <value>Please enter the category name first.</value>
   </data>
   <data name="lbl_ItemEdit" xml:space="preserve">
     <value>Edit item</value>
@@ -370,12 +370,264 @@
     <value>No details</value>
   </data>
   <data name="msg_Text_Length" xml:space="preserve">
-    <value>Text must not exceed 12 characters</value>
+    <value>Text must not exceed 20 characters.</value>
   </data>
   <data name="Date" xml:space="preserve">
     <value>Date</value>
   </data>
   <data name="Time" xml:space="preserve">
     <value>Time</value>
+  </data>
+  <data name="lblUnknownCategory" xml:space="preserve">
+    <value>Unknown category</value>
+  </data>
+  <data name="msg_ErrorTitle" xml:space="preserve">
+    <value>Error</value>
+  </data>
+  <data name="msg_Ok" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="msg_ItemNotFound" xml:space="preserve">
+    <value>Item not found</value>
+  </data>
+  <data name="msg_NotifyPermissionTitle" xml:space="preserve">
+    <value>Permission Denied</value>
+  </data>
+  <data name="msg_NotifyPermissionDenied" xml:space="preserve">
+    <value>Notifications are disabled. Please enable them in device settings.</value>
+  </data>
+  <data name="msg_NotifyError" xml:space="preserve">
+    <value>Failed to schedule the notification. Please try again.</value>
+  </data>
+  <data name="msg_RestoreConfirmTitle" xml:space="preserve">
+    <value>Confirm Restore</value>
+  </data>
+  <data name="msg_RestoreConfirmBody" xml:space="preserve">
+    <value>The current database will be replaced by the selected backup (an automatic safety backup will be created first). Continue?</value>
+  </data>
+  <data name="msg_CategoryNameTooLong" xml:space="preserve">
+    <value>Category name must be {0} characters or fewer.</value>
+  </data>
+  <data name="msg_CategoryNameDuplicate" xml:space="preserve">
+    <value>A category with this name already exists.</value>
+  </data>
+  <data name="msg_CategoryDeleteBlockedTitle" xml:space="preserve">
+    <value>Cannot Delete Category</value>
+  </data>
+  <data name="msg_CategoryDeleteBlockedBody" xml:space="preserve">
+    <value>Category "{0}" cannot be deleted because it has {1} linked expense(s). Please reassign or delete those expenses first.</value>
+  </data>
+  <data name="msg_NoteTooLong" xml:space="preserve">
+    <value>Note must be {0} characters or fewer.</value>
+  </data>
+  <data name="lblSearchByDateRange" xml:space="preserve">
+    <value>Search by Date Range</value>
+  </data>
+  <data name="lblFromDate" xml:space="preserve">
+    <value>From Date</value>
+  </data>
+  <data name="lblToDate" xml:space="preserve">
+    <value>To Date</value>
+  </data>
+  <data name="btnSearch" xml:space="preserve">
+    <value>Search</value>
+  </data>
+  <data name="btnClearSearch" xml:space="preserve">
+    <value>Clear</value>
+  </data>
+  <data name="lblSearchPeriodTotal" xml:space="preserve">
+    <value>Period Total:</value>
+  </data>
+  <data name="lblSearchResultsCount" xml:space="preserve">
+    <value>Transactions: {0}</value>
+  </data>
+  <data name="lblSearchNoResults" xml:space="preserve">
+    <value>No expenses found for the selected date range.</value>
+  </data>
+  <data name="msg_InvalidDateRange" xml:space="preserve">
+    <value>Start date cannot be after end date.</value>
+  </data>
+  <data name="lblNotifyWindow" xml:space="preserve">
+    <value>During a specific time window only</value>
+  </data>
+  <data name="lblFromTime" xml:space="preserve">
+    <value>From</value>
+  </data>
+  <data name="lblToTime" xml:space="preserve">
+    <value>To</value>
+  </data>
+  <data name="lblNotifyTimesPreview" xml:space="preserve">
+    <value>Daily times: {0}</value>
+  </data>
+  <data name="lblNotifyAllDay" xml:space="preserve">
+    <value>Notifications run all day (24 hours)</value>
+  </data>
+  <data name="msg_InvalidNotifyWindow" xml:space="preserve">
+    <value>Start time and end time cannot be the same.</value>
+  </data>
+  <data name="lblChartByCategory" xml:space="preserve">
+    <value>By Category</value>
+  </data>
+  <data name="lblChartByMonth" xml:space="preserve">
+    <value>By Month</value>
+  </data>
+  <data name="lblAppUpdate" xml:space="preserve">
+    <value>App Update</value>
+  </data>
+  <data name="lblInstalledVersion" xml:space="preserve">
+    <value>Installed version: {0} ({1})</value>
+  </data>
+  <data name="lblUpdateManualBadge" xml:space="preserve">
+    <value>Manual</value>
+  </data>
+  <data name="lblUpdateCheckingBadge" xml:space="preserve">
+    <value>Checking</value>
+  </data>
+  <data name="lblUpdateAvailableBadge" xml:space="preserve">
+    <value>Update Available</value>
+  </data>
+  <data name="lblUpdateUpToDateBadge" xml:space="preserve">
+    <value>Up to Date</value>
+  </data>
+  <data name="lblUpdateNoReleasesBadge" xml:space="preserve">
+    <value>No Releases</value>
+  </data>
+  <data name="lblUpdateDownloadingBadge" xml:space="preserve">
+    <value>Downloading</value>
+  </data>
+  <data name="lblUpdateReadyBadge" xml:space="preserve">
+    <value>Ready</value>
+  </data>
+  <data name="lblUpdateErrorBadge" xml:space="preserve">
+    <value>Error</value>
+  </data>
+  <data name="lblUpdateCancelledBadge" xml:space="preserve">
+    <value>Cancelled</value>
+  </data>
+  <data name="lblUpdateDescription" xml:space="preserve">
+    <value>Manually check for a new version from the central repository (MelkiApps-Releases). No network call is made on app startup.</value>
+  </data>
+  <data name="lblUpdateLastChecked" xml:space="preserve">
+    <value>Last checked: {0}</value>
+  </data>
+  <data name="lblUpdateNeverChecked" xml:space="preserve">
+    <value>Not checked yet</value>
+  </data>
+  <data name="btnCheckUpdate" xml:space="preserve">
+    <value>Check for Updates</value>
+  </data>
+  <data name="lblUpdateConnecting" xml:space="preserve">
+    <value>Connecting to GitHub...</value>
+  </data>
+  <data name="lblUpdatePrompt" xml:space="preserve">
+    <value>Tap the button to check for a newer version.</value>
+  </data>
+  <data name="lblUpdateWhatsNew" xml:space="preserve">
+    <value>What's new in this release:</value>
+  </data>
+  <data name="lblUpdateDefaultNotes" xml:space="preserve">
+    <value>General improvements and bug fixes.</value>
+  </data>
+  <data name="lblUpdateTagMeta" xml:space="preserve">
+    <value>Version: {0}</value>
+  </data>
+  <data name="lblUpdateSizeMeta" xml:space="preserve">
+    <value>Size: {0}</value>
+  </data>
+  <data name="lblUpdateDateMeta" xml:space="preserve">
+    <value>Date: {0}</value>
+  </data>
+  <data name="btnDownloadAndInstall" xml:space="preserve">
+    <value>Download &amp; Install Update</value>
+  </data>
+  <data name="btnInstallNow" xml:space="preserve">
+    <value>Install Update Now</value>
+  </data>
+  <data name="btnRetryUpdate" xml:space="preserve">
+    <value>Try Again</value>
+  </data>
+  <data name="btnCancelDownload" xml:space="preserve">
+    <value>Cancel Download</value>
+  </data>
+  <data name="btnOpenReleasePage" xml:space="preserve">
+    <value>View Release in Browser</value>
+  </data>
+  <data name="btnDownloadInBrowser" xml:space="preserve">
+    <value>Download from Browser</value>
+  </data>
+  <data name="msgUpdateAvailable" xml:space="preserve">
+    <value>A newer version ({0}) is available.</value>
+  </data>
+  <data name="msgUpdateUpToDate" xml:space="preserve">
+    <value>You are using the latest version ({0}).</value>
+  </data>
+  <data name="msgUpdateManifestNotFound" xml:space="preserve">
+    <value>The central releases manifest was not found yet.</value>
+  </data>
+  <data name="msgUpdateAppNotFound" xml:space="preserve">
+    <value>No releases are published for this app yet.</value>
+  </data>
+  <data name="msgUpdateInvalidVersion" xml:space="preserve">
+    <value>Could not read the version number from the releases manifest.</value>
+  </data>
+  <data name="msgUpdateChecking" xml:space="preserve">
+    <value>Checking for the latest version...</value>
+  </data>
+  <data name="msgUpdateCancelled" xml:space="preserve">
+    <value>Operation cancelled.</value>
+  </data>
+  <data name="msgUpdateTimeout" xml:space="preserve">
+    <value>Connection timed out. Please try again.</value>
+  </data>
+  <data name="msgUpdateInvalidJson" xml:space="preserve">
+    <value>Failed to parse the releases manifest (invalid JSON).</value>
+  </data>
+  <data name="msgUpdateNetworkError" xml:space="preserve">
+    <value>Could not connect to the releases repository. Check your internet connection and try again.</value>
+  </data>
+  <data name="msgUpdateRateLimited" xml:space="preserve">
+    <value>Rate limit exceeded temporarily. Try again later or open the releases page.</value>
+  </data>
+  <data name="msgUpdateUnexpectedError" xml:space="preserve">
+    <value>An unexpected error occurred while checking for updates.</value>
+  </data>
+  <data name="msgUpdatePreparingDownload" xml:space="preserve">
+    <value>Starting download...</value>
+  </data>
+  <data name="msgUpdateDownloadedBytes" xml:space="preserve">
+    <value>Downloaded {0}</value>
+  </data>
+  <data name="msgUpdateDownloadComplete" xml:space="preserve">
+    <value>Update downloaded and verified successfully.</value>
+  </data>
+  <data name="msgUpdateDownloadFailed" xml:space="preserve">
+    <value>Failed to download the update file. Check your connection or download via browser.</value>
+  </data>
+  <data name="msgUpdateVerificationFailed" xml:space="preserve">
+    <value>Update integrity verification failed (SHA-256 or size mismatch). Installation was rejected.</value>
+  </data>
+  <data name="msgUpdateMissingChecksum" xml:space="preserve">
+    <value>Update metadata is missing a SHA-256 checksum. Download refused for security reasons.</value>
+  </data>
+  <data name="msgUpdateInstallerLaunched" xml:space="preserve">
+    <value>System installer opened. Complete the installation from the prompt.</value>
+  </data>
+  <data name="msgUpdateInstallPermissionTitle" xml:space="preserve">
+    <value>Install Permission Required</value>
+  </data>
+  <data name="msgUpdateInstallPermissionBody" xml:space="preserve">
+    <value>Android requires permission to install apps from this source to complete the update. Open settings to enable it now?</value>
+  </data>
+  <data name="btnOpenSettings" xml:space="preserve">
+    <value>Open Settings</value>
+  </data>
+  <data name="btnLater" xml:space="preserve">
+    <value>Later</value>
+  </data>
+  <data name="msgUpdateReturnAfterPermission" xml:space="preserve">
+    <value>After enabling the permission, return here and tap "Install Update Now".</value>
+  </data>
+  <data name="msgUpdateInstallFailed" xml:space="preserve">
+    <value>Could not launch the installer. You can download it from the browser.</value>
   </data>
 </root>

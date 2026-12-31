@@ -18,8 +18,10 @@
             <RoundRectangle CornerRadius="20" />
         </Border.StrokeShape>
         <VerticalStackLayout Spacing="10" Padding="16">
-            <Picker x:Name="PkrCat" ItemDisplayBinding="{Binding Title}" Title="{x:Static lang:AppResource.lblExpenseType}"
-                    TextColor="{AppThemeBinding Light={StaticResource Black}, Dark={StaticResource White}}"/>
+            <Picker x:Name="PkrCat"
+        ItemDisplayBinding="{Binding Title, x:DataType=models:TreeItem}"
+        Title="{x:Static lang:AppResource.lblExpenseType}"
+        TextColor="{AppThemeBinding Light={StaticResource Black}, Dark={StaticResource White}}"/>
             <Entry x:Name="TxtAmount" Placeholder="{x:Static lang:AppResource.lblAmountSpent}" Keyboard="Numeric"
                    TextColor="{AppThemeBinding Light={StaticResource Black}, Dark={StaticResource White}}"
                    PlaceholderColor="{AppThemeBinding Light={StaticResource Gray500}, Dark={StaticResource Gray300}}"/>

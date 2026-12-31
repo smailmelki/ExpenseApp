@@ -14,7 +14,8 @@ public partial class ItemDetailsPage : ContentPage
     public ItemDetailsPage(MonthlySummary data)
     {
         InitializeComponent();
-        if (CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft)
+        bool isRightToLeft = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft;
+        if (isRightToLeft)
         {
             CollectionDetails.FlowDirection = FlowDirection.RightToLeft;
             gridDetails.FlowDirection = FlowDirection.RightToLeft;
@@ -26,9 +27,12 @@ public partial class ItemDetailsPage : ContentPage
         }
 
         if (data.Details?.Any() == true)
-            _drawable = new ChartBareClass(data.Details);
+            _drawable = new ChartBareClass(data.Details, isRightToLeft);
 
-        BindingContext = new { GridDrawable = _drawable };
+        BindingContext = new ItemDetailsPageBinding
+            {
+                GridDrawable = _drawable
+            };
         lblMonth.Text = $"{data.MonthName} {data.YearName}";
 
         if (data.SupDetails?.Any() != true)
@@ -55,17 +59,22 @@ public partial class ItemDetailsPage : ContentPage
     }
 }
 
-class ShowDate
+public class ShowDate
 {
     public string? date { get; set; }
     public string? Total { get; set; }
     public List<dateDetails>? Details { get; set; }
 }
 
-class dateDetails
+public class dateDetails
 {
     public string? Amount { get; set; }
     public string? Title { get; set; }
     public string? Note { get; set; }
     public string? Time { get; set; }
+}
+
+public class ItemDetailsPageBinding
+{
+    public ChartBareClass? GridDrawable { get; set; }
 }

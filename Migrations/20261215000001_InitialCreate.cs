@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using ExpenseApp.Models;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
@@ -10,9 +10,9 @@ using Microsoft.EntityFrameworkCore.Migrations;
 
 namespace ExpenseApp.Migrations
 {
-    [DbContext(typeof(DBContext))]
-    [Migration("20261215000001_InitialCreate")]
     /// <inheritdoc />
+    [DbContext(typeof(DBContext))]
+    [Migration("20261215000001_InitialCreate")]    
     public partial class InitialCreate : Migration
     {
         /// <inheritdoc />
