@@ -63,6 +63,18 @@
 	  <Compile Remove="ExpenseApp.Tests\**" />
 	  <EmbeddedResource Remove="ExpenseApp.Tests\**" />
 	  <None Remove="ExpenseApp.Tests\**" />
+	  <Compile Remove="ExpenseApp.Automation\**" />
+	  <EmbeddedResource Remove="ExpenseApp.Automation\**" />
+	  <None Remove="ExpenseApp.Automation\**" />
+	  <Compile Remove="ExpenseApp.Mcp\**" />
+	  <EmbeddedResource Remove="ExpenseApp.Mcp\**" />
+	  <None Remove="ExpenseApp.Mcp\**" />
+	  <Compile Remove="ExpenseApp.Cli\**" />
+	  <EmbeddedResource Remove="ExpenseApp.Cli\**" />
+	  <None Remove="ExpenseApp.Cli\**" />
+	  <Compile Remove="ExpenseApp.Automation.Tests\**" />
+	  <EmbeddedResource Remove="ExpenseApp.Automation.Tests\**" />
+	  <None Remove="ExpenseApp.Automation.Tests\**" />
 	</ItemGroup>
 
 	<ItemGroup>
